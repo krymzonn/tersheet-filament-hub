@@ -1,29 +1,29 @@
 [
   {
     "capability": "static code",
-    "source": "pocket.zip",
-    "outcome": "preserve",
+    "source": "RC1.zip",
+    "outcome": "replaced previous pocket edition",
     "status": "verified",
     "next_action": null
   },
   {
-    "capability": "local assets",
-    "source": "pocket.zip",
-    "outcome": "preserve",
+    "capability": "local assets and fonts",
+    "source": "RC1.zip",
+    "outcome": "preserved",
     "status": "verified",
     "next_action": null
   },
   {
-    "capability": "H200 replay",
-    "source": "pocket.zip",
-    "outcome": "preserve",
+    "capability": "H200 replay and guide",
+    "source": "RC1.zip",
+    "outcome": "preserved",
     "status": "verified",
     "next_action": null
   },
   {
     "capability": "verification",
-    "source": "pocket.zip",
-    "outcome": "preserve",
+    "source": "RC1.zip",
+    "outcome": "verified guide, instruments, CSV, replay evidence and phone layout",
     "status": "verified",
     "next_action": null
   }

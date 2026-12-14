@@ -1,0 +1,38 @@
+/* Ember finishes on the same sixteen-ink system. Key face and rule
+   become steel blends, freeing two slots for burnished copper and paper. */
+:root:is([data-skin="steel"],[data-skin|="press"]) {
+  --c-black:#0B0908;
+  --c-plate:#1E2021;
+  --c-paper:#101112;
+  --c-orange:#FC6426;
+  --burnished:#291B16;
+  --c-gold:#FFAD5E;
+  --c-silver:#B4BEC5;
+  --c-ink:#F4F2ED;
+  --white:#FFFFFF;
+  --c-key:color-mix(in srgb,var(--c-plate) 78%,var(--c-silver));
+  --c-rule:color-mix(in srgb,var(--c-silver) 36%,var(--c-plate));
+  --paper:var(--c-black);
+  --black:var(--c-black);
+  --pin-band:var(--c-orange);
+  --copper-edge:var(--c-orange);
+  --model-light:var(--c-orange);
+  & :is(.pair-preview,.covers-paper,#zoom,#body) img { background:var(--white) }
+  & #studio .studio-sign path:first-child { fill:var(--c-orange) }
+  & #studio .studio-sign path:not(:first-child) { stroke:var(--c-orange) }
+}
+
+/* Ember steel — cast housings, satin keycaps and recessed copper selectors. */
+html:is([data-skin="steel"],[data-skin="press-plus"]) {
+  --steel-rim:color-mix(in srgb,var(--c-silver) 23%,var(--c-plate));
+  --steel-light:color-mix(in srgb,var(--c-ink) 14%,transparent);
+  --steel-face:linear-gradient(165deg,color-mix(in srgb,var(--c-silver) 10%,var(--c-plate)),
+    var(--c-plate) 52%,color-mix(in srgb,var(--c-plate) 72%,var(--c-paper)));
+  --steel-lip:inset 0 1px var(--steel-light),inset 0 -1px var(--c-paper),0 2px 4px var(--c-black);
+  --steel-key:linear-gradient(color-mix(in srgb,var(--c-silver) 17%,var(--c-key)),
+    var(--c-key) 48%,color-mix(in srgb,var(--c-key) 55%,var(--c-plate)));
+  --steel-bed:linear-gradient(var(--burnished),color-mix(in srgb,var(--c-orange) 15%,var(--burnished)));
+  --steel-edge:color-mix(in srgb,var(--c-orange) 65%,var(--burnished));
+  --steel-amber:linear-gradient(color-mix(in srgb,var(--c-ink) 23%,var(--c-gold)),
+    var(--c-gold) 46%,color-mix(in srgb,var(--c-orange) 53%,var(--c-gold)));
+}
