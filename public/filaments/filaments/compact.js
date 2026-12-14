@@ -1,4 +1,4 @@
-window.compactSeeds={"wp-espresso":[42],"wp-halley-s-comet":[42],"wp-refrigeration":[42],"wp-airbus-a380":[42],"wp-antikythera-mechanism":[42],"wp-bicycle":[42],"wp-camera-obscura":[42],"wp-electric-generator":[42,17],"wp-emperor-penguin":[42],"wp-glassblowing":[42],"wp-intel-4004":[42,17],"wp-ligo":[42],"wp-machu-picchu":[42],"wp-mars-pathfinder":[42],"wp-papermaking":[42],"wp-spinning-jenny":[42]};
+window.compactSeeds={"wp-espresso":[42,17,73],"wp-halley-s-comet":[42,17,73],"wp-refrigeration":[42,17,73],"wp-airbus-a380":[42,17,73],"wp-antikythera-mechanism":[42,17,73],"wp-bicycle":[42,17,73],"wp-camera-obscura":[42,17,73],"wp-electric-generator":[42,17,73],"wp-emperor-penguin":[42,17,73],"wp-glassblowing":[42,17,73],"wp-intel-4004":[42,17,73],"wp-ligo":[42,17,73],"wp-machu-picchu":[42,17,73],"wp-mars-pathfinder":[42,17,73],"wp-papermaking":[42,17,73],"wp-spinning-jenny":[42,17,73]};
 // Included only in the compact copy. Whole-draft and original token
 // coordinates remain distinct from the two source windows.
 window.compactReplay=(()=>{

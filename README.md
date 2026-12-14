@@ -1,6 +1,6 @@
-# Tersheet Filaments · RC2 · Stage 1
+# Tersheet Filaments · RC2
 
-Explore how four checkpoints choose experts across 16 articles. Start with the eight Guide Cards, or open [the static gallery](public/filaments/index.html) from a local checkout. Four readers includes 18 complete drafts: seed 42 for each article, plus seed 17 for Electric generator and Intel 4004. Paper pairs includes summaries for all 48 drafts. The [replay notes](public/filaments/README.md) explain the measurements, coverage and sources.
+Explore how four checkpoints choose experts across 16 articles and 48 saved drafts. Start with the eight Guide Cards, or open [the static gallery](public/filaments/index.html) from a local checkout. The [replay notes](public/filaments/README.md) explain the measured data, coverage and sources.
 
 The [Lovable](https://lovable.dev) shell embeds `/filaments/index.html?skin=press-plus`. Keep the complete static tree under `public/filaments/`: the research writeup links directly to `/filaments/filaments/index.html` and `/filaments/filaments/readers.html` with replay parameters. The bundle contains its own fonts, measurements, documents and SHA-256 inventory. It needs no Cloud storage, model calls or keys.
 
