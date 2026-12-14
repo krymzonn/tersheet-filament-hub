@@ -2,9 +2,12 @@
 // Curves join a token and a selected local expert. No expert-to-expert interpolation.
 window.drawFine = ctx => {
   const {doc,input,s,passes,names,key,esc,textOf,change,setToken,stop}=ctx;
-  const panel=document.getElementById("thread-detail");
+  const previous=document.activeElement;
+  const focused=ctx.main.contains(previous)?previous:null;
+  ctx.main.innerHTML='<section id="fine" aria-label="Fine threads"></section>';
+  const panel=document.getElementById("fine");
   const visitAt=(side,stage)=>stage==="first"?0:stage==="middle"?1:input[side].count-1;
-  const origin=(side,stage=s.stage)=>`${side}-${visitAt(side,stage)}`;
+  const origin=side=>`${side}-${visitAt(side,s.stage)}`;
   const visits=input.map((_,side)=>visitAt(side,s.stage));
   const rows=input.map((r,i)=>r.at(key,visits[i]));
   const ids=rows.map(row=>row.slots.map(t=>t.e));
@@ -17,9 +20,15 @@ window.drawFine = ctx => {
   const list=i=>ids[i].slice().sort((a,b)=>a-b).map(e=>
     `<button data-e="${e}" data-side="${i}" aria-pressed="${e===pin}" class="${shared.includes(e)?"held":""}">E${e}</button>`).join("");
   const subtitle=i=>`<div class="rail-head"><strong>${names[input[i].run]} <span>${passesLabel[i]}</span></strong><div>${list(i)}</div></div>`;
+  document.querySelectorAll("#visits button").forEach((button,i)=>{
+    const stage=["first","middle","final"][i];
+    const [a,b]=input.map((r,j)=>r.at(key,visitAt(j,stage)).slots.map(t=>t.e));
+    const n=a.filter(e=>b.includes(e)).length;
+    button.innerHTML=`${["Opening","Middle entry","Final"][i]} <b>${n}/8</b>`;
+  });
   panel.innerHTML=`
     <div class="detail-controls"><p id="fine-summary"><b>${shared.length} / 8</b> shared at L${s.layer} · “${esc(textOf(doc.s[key]))}”</p>
-      <div class="switch">${["Opening","Middle entry","Final"].map((label,i)=>`<button data-step="${i}" aria-pressed="${["first","middle","final"][i]===s.stage}">${label}</button>`).join("")}</div>
+      <span>Ivory: shared · copper or blue: one side</span>
     </div>
     <div id="fine-frame">
       ${subtitle(0)}
@@ -28,14 +37,13 @@ window.drawFine = ctx => {
     </div>
     <div class="needle-info">
       <span id="probe"></span>
-      <span>Silver: shared · color: one side · click a rail to pin</span>
+      <span>Select an expert on either rail to pin it.</span>
       <span class="pin-key">Rings mark the pin (E${pin}), not importance</span>
     </div>
     <div class="fine-tools">
-      <label>Layer <select id="fine-layer">${Array.from({length:12},(_,i)=>`<option ${i+6===s.layer?"selected":""}>${i+6}</option>`).join("")}</select></label>
       <label>Expert <select id="fine-expert">${Array.from({length:128},(_,i)=>`<option value="${i}" ${i===pin?"selected":""}>E${i}</option>`).join("")}</select></label>
-      <button id="fine-braid">Braid this token ↑</button>
-      ${reels.library==="pocket"?"":'<button id="fine-para">Braid this paragraph ↑</button>'}
+      <button id="fine-braid">Braid this token →</button>
+      ${window.compactReplay?"":'<button id="fine-para">Braid this paragraph →</button>'}
       <button id="fine-pin">Pin drop →</button>
     </div>
     <p class="fine-note">The middle rail shows nearby source tokens in order. Touch a dot to center another token. The rails above and below run from E0 to E127. Each curve records one selection, regardless of how large the expert’s output was.</p>`;
@@ -51,7 +59,7 @@ window.drawFine = ctx => {
   const c=canvas.getContext("2d");c.scale(dpi,dpi);
   const style=getComputedStyle(panel);
   const tone=name=>style.getPropertyValue("--"+name).trim();
-  const colors=[tone("accent"),tone("cool")],silver=tone("lit"),hot=tone("pin");
+  const colors=[tone("accent"),tone("c-blue")],silver=tone("lit"),hot=tone("pin");
   const note=(e,idx)=>{
     const rank=ids[idx].indexOf(e);
     return rank<0?"out":`#${rank+1} · mix ${rows[idx].slots[rank].w.toFixed(3)}`;
@@ -104,8 +112,9 @@ window.drawFine = ctx => {
     }
     const token=textOf(doc.s[key]),str=token.length>11?token.slice(0,10)+"…":token;
     const half=Math.max(17,str.length*5.6+6),x=Math.max(half+1,Math.min(w-half-1,center(key-start)));
-    c.fillStyle=silver;c.beginPath();c.roundRect(x-half,Y-13,half*2,26,4);c.fill();
-    label(str,x,Y,tone("black"),"sm");
+    c.fillStyle=tone("selected");c.beginPath();c.roundRect(x-half,Y-13,half*2,26,4);c.fill();
+    c.strokeStyle=tone("accent");c.lineWidth=1.5;c.stroke();
+    label(str,x,Y,silver,"sm");
     read(e);
   }
   paint(pin);
@@ -129,19 +138,33 @@ window.drawFine = ctx => {
     const b=e.target.closest("button");if(!b)return;
     stop();
     if(b.dataset.e)change({pin:+b.dataset.e,from:origin(+b.dataset.side)});
-    if(b.dataset.step){
-      const stage=["first","middle","final"][+b.dataset.step];
-      change({stage,from:s.from?origin(preferred,stage):""});
-    }
     if(b.id==="fine-braid"||b.id==="fine-para"){
       const token=b.id==="fine-braid";
-      change({scope:token?"token":"paragraph",pin,from:token?origin(side):""});window.scrollTo(0,0);
+      s.scope=token?"token":"paragraph";s.pin=pin;s.from=token?origin(side):"";ctx.view(1);
     }
     if(b.id==="fine-pin"){
       if(!side)[s.left,s.right]=[s.right,s.left];
       s.visit=visits[side];ctx.view(2);change({pin,stream:"s"});top();
     }
   };
-  document.getElementById("fine-layer").onchange=ev=>change({layer:+ev.target.value,pin:-1});
   document.getElementById("fine-expert").onchange=ev=>change({pin:+ev.target.value});
+  if(focused){
+    const selector=focused.id?"#"+focused.id:`[data-side="${focused.dataset.side}"][data-e="${focused.dataset.e}"]`;
+    panel.querySelector(selector)?.focus({preventScroll:true});
+  }
+  function jump(){
+    let best=9,target=key;
+    for(let i=doc.sr[0];i<doc.sr[1];i++){
+      if(!/[\p{L}\p{N}]/u.test(doc.s[i][0]))continue;
+      const [a,b]=input.map((r,j)=>r.at(i,visits[j]).slots.map(t=>t.e));
+      const n=a.filter(e=>b.includes(e)).length;
+      if(n<best){best=n;target=i;if(!n)break;}
+    }
+    change({src:target,pin:-1,from:""});
+  }
+  const csv=[["doc","run","layer","pass","source_zero","token_id","rank","expert","shared","mix_bf16","raw_L2","weighted_L2"]];
+  rows.forEach((row,i)=>row.slots.forEach(t=>csv.push([s.id,input[i].run,s.layer,passesLabel[i],key,
+    doc.s[key][3],t.rank,t.e,+shared.includes(t.e),t.w,t.l,t.power])));
+  return {jump,csv,headline:`${shared.length} of 8 picks match at ${passesLabel.join(" vs ")}.`,
+    note:"Each rail places the same 128 expert IDs in numerical order. Opening aligns P0, middle entry aligns P1 with P1a, and final aligns P2. The faint curves are neighbouring tokens. The CSV covers the bright token at the selected visit."};
 };

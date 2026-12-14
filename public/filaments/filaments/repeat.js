@@ -16,8 +16,8 @@
     if(row.arms.join()!=="stock,eblap,v5,v5dpo2"||row.hashes[3]!==run.data||n!==run.gr[1]-run.gr[0])
       throw Error("Mismatched draft");
     const {ids,mix,expert_l2}=await reels.load(`same-${s.doc}-${row.seed}-${s.layer}`);
-    if([ids,mix,expert_l2].some(v=>v.length!==16*n*8))throw Error("Mismatched layer");
-    const [left,right]=pair.map(i=>visits[i]*n*8);
+    if([ids,mix,expert_l2].some(v=>v.length!==reels.matchedVisits*n*8))throw Error("Mismatched layer");
+    const [left,right]=pair.map(i=>reels.matchedIndex(visits[i])*n*8);
     let count=0,agree=0,missing=0;
     for(let j=0;j<n;j++){
       if(s.region!=="all"&&run.g[run.gr[0]+j][2]!==s.region)continue;

@@ -28,6 +28,7 @@ window.routeMap=ctx=>{
   main.innerHTML=`<section class="carpet">
     <div class="map-tools">
       <div class="switch" role="group" aria-label="Visit alignment">${labels(stages,"stage",s.stage)}</div>
+      <span aria-hidden="true">×</span>
       <div class="switch" role="group" aria-label="Difference measure">${labels(choices,"metric",s.map)}</div>
     </div>
     <div class="map-annotate"><span>${fmt(n)} source tokens · reading order →</span><span>Changed</span></div>

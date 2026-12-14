@@ -1,0 +1,50 @@
+**kos**
+```plot
+{
+  "kind": "timeline",
+  "events": [
+    {"at": "1827", "label": "Jedlik experiments"},
+    {"at": "1831", "label": "Faraday disk"},
+    {"at": "1832", "label": "Pixii dynamo"},"},
+    {"at": "1844", "label": "Woolrich generator"},
+    {"at": "1867", "label": "Siemens/Wheatstone"},
+    {"at": "1882", "label": "Gordon/Ferranti"},
+    {"at": "1886", "label": "Stanley alternator"},
+    {"at": "1891", "label": "Deptford"}
+  ]
+}
+```
+* central claim: generator = motion/fuel → electricity; history moved from electrostatic → DC dynamo → AC alternator
+  + mechanism: rotating part + stationary part = magnetic circuit; field coils/magnets + armature windings
+  + Faraday 1831: EM induction; Faraday disk (homopolar), low DC, self-cancelling counterflow
+  + Jedlik 1827: self-rotors; 1852–54 starter; self-excitation principle
+  + dynamo (DC): commutator reverses every 180° → pulsing DC; Pixii 1832; Woolrich 1844 first industrial; Wheatstone/Siemens/Varley 1866–67 electromagnets → high power; arc furnaces 1870s
+  + alternator (AC): synchronous; Gordon 1882 two-phase; Stanley 1886 public demo; Ferranti/Kelvin 1882, Deptford 1891 first modern station; polyphase after 1891
+  + self-excitation: remanent magnetism bootstrap → saturation; black start for islanded stations
+  + specialised: homopolar = disc/cylinder, low voltage few V (large research hundreds V), >1 MA; DC dynamo self-excited vs separate DC source
+
+**typst**
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [Electric Generator], subtitle: [Motion → Electricity], right: [HISTORY], meta: "ELECTRICITY | GENERATION")
+#sec[Core mechanism]
+- Converts motion-based (potential/kinetic) or fuel-based (chemical) power into electric power
+- Rotating rotor + stationary stator form a magnetic circuit
+- One part makes field (field coils or permanent magnets); other holds armature windings
+- Armature can sit on rotor or stator; field on the other
+- Faraday's law (1831–32): EMF in a conductor encircling varying magnetic flux
+#sec[History]
+- Electrostatic generators (pre-1831): charged belts/plates; high voltage, low current; low power; X-ray tubes, particle accelerators
+- 1831 Faraday disk: copper disc + horseshoe magnet; small DC; inefficient counterflow, low voltage; later homopolars used perimeter magnet array
+- 1827 Jedlik: self-rotors; 1852–54 single-pole starter; self-excitation principle; may have conceived dynamo 1861
+- 1832 Pixii: first practical dynamo; commutator reverses connection every 180° → pulsing DC
+- 1844 Woolrich: first industrial generator (Elkingtons electroplating)
+- 1866–67 Wheatstone/Siemens/Varley: electromagnet field coils → high power; 1870s Siemens arc furnaces
+- AC alternator: Gordon 1882 two-phase; Stanley 1886 public demo; Ferranti/Kelvin 1882 (100–300 Hz); Deptford 1891 first modern high-voltage station; polyphase after 1891
+#sec[Self-excitation & specialised types]
+- Remanent magnetism → small current → field coils → larger field → steady state until saturation
+- Very large stations use separate smaller exciter; black start after islanding
+- Homopolar: disc/cylinder perpendicular to field; polarity depends on rotation; few volts small models, hundreds V large; >1 MA, very low internal resistance
+#fig("figure.svg", caption: [Timeline of key generator milestones])
+#note[Source: Wikipedia, Electric generator]
+```

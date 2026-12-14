@@ -36,17 +36,17 @@ window.pinDrop = ctx => {
         <p class="tag">Selected thread &nbsp; / &nbsp; ${stream==="s"?"read":"predict"} “${esc(textOf(token))}”</p>
         <div class="big-number"><strong>E${pinned}</strong><span>${pin?`#${pin.rank} → #${mixedRank}`:"Out"}</span></div>
         <h3>${note}</h3>
-        ${pin?`<div class="multiply">
+        <div class="multiply">${pin?`
           <div><b>${pin.w.toFixed(3)}</b><span>×</span><b>${pin.l.toFixed(2)}</b><span>≈</span><b>${pin.power.toFixed(2)}</b></div>
           <div><span>Mix</span><span></span><span>Raw L2</span><span></span><span>Weighted</span></div>
-        </div>`:`<p class="explanation">Choose another visit below to keep following this expert, or pick a new thread in the chart.</p>`}
+        `:`<p>Choose another visit to follow E${pinned}, or pick a new thread in the chart.</p>`}</div>
         <p class="tag">E${pinned} · weighted size by visit</p>
         <div id="levels" style="--n:${rows.length}">${trail.map((t,i)=>C.action("visit",i,
           `<small>${t?C.short(t.power):"Out"}</small><i style="--amt:${t?t.power*100/amp:0}%"></i>${passes(s.right)[i]}`,"",s.visit===i)).join("")}</div>
         <p class="explanation">${gate===best?`The first pick also has the largest weighted output here.`:`First pick E${gate.e} has a weighted size of ${gate.power.toFixed(2)}. E${best.e} is largest at ${best.power.toFixed(2)}.`} These sizes don’t tell us which direction the vectors point.</p>
       </section>
     </div>
-    <section class="cutoff" aria-label="Router boundary">
+    <section class="cutoff" id="cutoff" data-section="Cutoff" aria-label="Router boundary">
       <div><span>Eighth picked</span><b>E${row.slots[7].e}</b></div>
       <div><span>First excluded</span><b>E${row.runner}</b></div>
       <div><span>Score gap</span><b>${gap<.00001?gap.toExponential(2):gap.toFixed(6)}</b></div>

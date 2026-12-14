@@ -1,1 +1,0 @@
-window.probeExample={"doc":"wp-espresso","token":"coffee","src":1717,"layer":17,"visit":1,"pass":"P1a","before":[3,41,63,85,96,105,124,104],"refined":[3,41,63,85,96,105,124,28],"final":[124,41,3,96,85,105,63,104],"n":2883,"irouChanges":11,"sinkChanges":39};

@@ -14,48 +14,58 @@
   <link rel="stylesheet" href="lessons.css">
   <link rel="stylesheet" href="draft-reader.css">
   <link rel="stylesheet" href="layer-strip.css">
-
   <link rel="stylesheet" href="ember.css">
-
   <link rel="stylesheet" href="ember-press.css">
   <link rel="stylesheet" href="release.css">
+  <link rel="stylesheet" href="sections.css">
+  <script src="compact.js"></script>
 </head>
 <body>
   <header id="studio" data-title="Filaments" data-ember="routing"></header>
   <script src="../studio.js"></script>
-
   <main>
     <header class="mast">
       <div class="doc">
         <label for="doc" class="tag">Matched text / Showcase</label>
-        <h1><select id="doc" disabled></select><span aria-hidden="true">⌄</span></h1>
+        <h1><select id="doc"></select><span aria-hidden="true">⌄</span></h1>
       </div>
       <div id="pitch"><h2>One draft, four readers.</h2>
-        <p id="subhead">Ters-5passD2 wrote the draft. All four models read it token for token. Pin drop and Footnotes open an excerpt around “65”.</p>
+        <p id="subhead">Ters-5passD2 wrote the draft. All four models read it token for token. Pin drop and Footnotes open a 16-query excerpt.</p>
       </div>
       <div class="runs">
         <span class="tag">Draft · Ters-5passD2</span>
         <div id="seed-control"></div>
+        <a id="summaries" hidden>All three draft summaries ↗</a>
       </div>
     </header>
     <div id="controls">
       <div class="strands" id="layers" role="group" aria-label="Physical layer"></div>
-      <div class="switch" id="stage" role="group" aria-label="Aligned pass for all four readers">
-        <button data-value="first">Opening</button><button data-value="middle">Middle entry</button><button data-value="final">Final</button>
+      <div id="draft-stage" hidden>
+        <span>Draft visit</span>
+        <div id="aligned" class="run-controls"></div>
       </div>
     </div>
     <p id="status" role="status">Opening verified comparisons…</p>
     <div id="matched" hidden>
-      <div class="tools">
-        <div class="switch" id="region" role="group" aria-label="Output region">
-          <button data-value="all">Whole draft</button><button data-value="outline">Outline</button><button data-value="typst">Typst</button>
+      <div class="tools" id="braid-tools" data-section="Braid">
+        <div id="reading-scope" role="group" aria-label="Compare one visit within one region">
+          <div class="switch" id="stage" role="group" aria-label="Aligned pass for all four readers">
+            <span>Visit</span>
+            <button data-value="first">Opening</button><button data-value="middle">Middle entry</button><button data-value="final">Final</button>
+          </div>
+          <span aria-hidden="true">×</span>
+          <div class="switch" id="region" role="group" aria-label="Output region">
+            <span>Count in</span>
+            <button data-value="all">Whole draft <b></b></button><button data-value="outline">Outline <b></b></button><button data-value="typst">Typst <b></b></button>
+          </div>
         </div>
         <div class="switch" id="metric" role="group" aria-label="Rank by">
+          <span>Rank by</span>
           <button data-value="picks">Picked</button><button data-value="largest">Largest weighted L2</button>
         </div>
       </div>
       <section id="cloth" aria-labelledby="denominator">
-        <p id="denominator"></p>
+        <p id="denominator" role="status"></p>
         <div id="models"></div>
         <div class="plate" id="braid" role="group" aria-label="Top eight experts in each model, ranked by frequency"></div>
       </section>
@@ -64,7 +74,7 @@
         <span id="trace" role="status"></span>
         <div class="expert-control"><label for="expert">Follow</label> <select id="expert"></select></div>
       </div>
-      <section class="comparison">
+      <section class="comparison" id="comparison" data-section="Agreement">
         <div class="pair">
           <h2>How often did they agree?</h2>
           <p>Percent of predictions with the same eight experts, in any order. Choose a pair to compare.</p>
@@ -79,7 +89,7 @@
         </div>
       </section>
       <section id="repeat" hidden></section>
-      <section id="detail">
+      <section id="detail" data-section="Picks">
         <div class="detail-head">
           <h2 id="now" tabindex="-1"></h2><p class="tag" id="where" role="status"></p>
         </div>
@@ -94,11 +104,16 @@
           <span id="counter"></span>
         </div>
         <div id="picks"></div>
-        <div class="under"><span>Left to right: gate rank. Below each ID: weighted L2. A ring marks the largest term.</span>
+        <div class="under">
+          <div class="pick-key">
+            <span>Left to right: gate rank. Below each ID: weighted L2.</span>
+            <span class="ring-key">Silver ring: largest in each row.</span>
+            <span class="frame-key">Orange frame: <b id="followed"></b> wherever picked. Select any ID to follow it.</span>
+          </div>
           <a id="attention">Ters-5passD2 in Footnotes ↗</a></div>
         <div id="paragraph" role="status"></div>
       </section>
-      <section id="draft-reader" aria-label="Read the draft" hidden></section>
+      <section id="draft-reader" data-section="Draft" aria-label="Read the draft" hidden></section>
       <div id="tray">
         <a id="return" href="index.html">Twin braid · own drafts ↗</a>
         <button class="link" id="csv">Save aligned positions ↓ CSV</button>
@@ -106,15 +121,16 @@
         <span id="available"></span>
         <a id="guide">Tool gallery ↗</a>
       </div>
-      <details id="explain">
+      <details id="explain" data-section="Methods">
         <summary>What was held fixed? · methods &amp; receipts</summary>
         <div class="method">
           <section><h3>One continuation</h3>
-            <p>The teacher seed selects a saved Ters-5passD2 draft. The other three readers replay those tokens without sampling. The Ters-5passD2 column uses its original replay. For a page written by I2m-stock, use Twin braid → Outputs.</p>
+            <p>The teacher seed selects a saved Ters-5passD2 draft. The other three readers replay those tokens without sampling. The Ters-5passD2 column uses its original replay. For the original documents and other seeds, open Paper pairs from the gallery.</p>
             <p id="control"></p></section>
           <section><h3>One call per model</h3>
             <p>I2m-stock is the original Inkling-2-Mini (3 passes). Ters-Blap and Ters-5pass are supervised models with 3 and 5 passes respectively. Ters-5passD2 is the 5-pass model after two epochs of direct preference optimization (DPO).</p>
             <p>Opening aligns P0, middle entry aligns P1 and P1a, final aligns P2. IDs are local to the selected physical layer. Ribbons connect the same expert in adjacent columns, not a flow from one model into another.</p>
+            <p>Choose a visit and a region together. Final + Typst compares P2 only at predictions in the typesetting instructions. Outline covers the planning text. Whole draft also counts delimiters and any unclassified tokens. The braid, agreement rates, prediction strip and CSV use this selection. The inline draft always shows the full text; Turnover compares its own pair of adjacent visits.</p>
             <p>Turnover compares consecutive visits by one reader. Retention counts expert IDs kept at the same prediction, regardless of rank. Shuffling preserves how often each expert is picked but scrambles which prediction it belongs to. The eight marks follow the new visit’s gate order.</p>
             <p>Picked counts any of the eight slots. Largest counts which slot maximizes its actual BF16 mixer coefficient × pre-mix output L2 (gate order breaks ties). Neither quantity measures importance to the answer.</p></section>
           <section><h3>One position</h3>
@@ -134,14 +150,15 @@
     </div>
   </main>
   <script src="reels.js"></script>
-  <script src="release.js"></script>
   <script src="charts.js"></script>
   <script src="models.js"></script>
   <script src="repeat.js"></script>
   <script src="switches.js"></script>
-  <script src="probe-example.js"></script>
+  <script src="cases.js"></script>
+  <script src="highlights.js"></script>
   <script src="tools.js"></script>
   <script src="lessons.js"></script>
+  <script src="sections.js"></script>
   <script src="draft-reader.js"></script>
   <script src="layer-strip.js"></script>
   <script src="readers.js"></script>

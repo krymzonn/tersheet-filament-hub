@@ -1,0 +1,56 @@
+````kos
+! Glassblowing turns controlled air pressure and thermal gradients into uniform walls; molds then replace worker control over shape.
+* Flux lowers viscosity; lower natron would make glass stiffer enough to hold a bubble.
+* Thin walls cool faster and stiffen, helping a blown bubble retain its shape.
+* Free-blowing: short puffs form an interior skin; rotation, swinging and heat control shape the vessel.
+  [ Portland vase: blue gather dipped in white; inflation then elongation created an overlying white layer.
+* Mold-blowing: interior mold determines shape and texture; more than one piece permits separate removal.
+  [ Roman leaf beaker: three-part foliage mold. Bronze produced higher relief than plaster or wood in Taylor and Hill’s tests.
+  + Segmented molds suit detailed relief; single-piece molds pull out in one motion.
+* Furnace melts glass; glory hole reheats it; lehr cools it slowly to reduce thermal stress.
+* Gather and marvering: viscous gather forms a skin; blowing expands it; punty transfers the hollow piece.
+* Patterning: powders or frit roll onto glass; cane and murrine expose colors and patterns.
+  ] Lampworking: smaller scale, usually with torch; modern flames work furnace glass and low-expansion borosilicate.
+* Syrian craftsmen from Sidon and Babylon invented the technique between 27 BC and 14 AD; Romans adopted it.
+  [ Indo-Pacific beads: more than 2500 BP; blowing formed a cavity before drawing.
+  [ Free-blowing dominated until late 19th century; segmented molds enabled faster mass production.
+
+```plot
+{"kind":"timeline","events":[{"at":"27 BC","label":"Free-blowing invented"},{"at":"14 AD","label":"Latest date for invention"},{"at":"First part of second quarter of 1st century AD","label":"Mold-blowing developed"},{"at":"Late 19th century","label":"Free-blowing no longer dominant"}]}
+```
+````
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(
+  title: [Glassblowing],
+  subtitle: [Air pressure, heat and molds shape molten glass],
+  meta: "GLASSWORKS | ANTIQUITY TO MODERN CRAFT",
+  left-share: 50%,
+  right: [
+    #sec[Glass furnaces and tools]
+    - A crucible furnace melts glass; a *glory hole* reheats it between working steps; a *lehr* (or annealer) cools it slowly to reduce cracking and shattering from thermal stress.
+    - The *blowpipe* picks up a viscous gather, like honey on a dipper. *Marvering* on a flat steel sheet shapes it and forms a cool exterior skin; blowing expands the bubble.
+    - A *punty* (or pontil) transfers the hollow piece from the pipe and provides an opening for finishing the top. Straight shears cut linearly; diamond shears cut away masses of glass.
+
+    #sec[Patterns and lampworking]
+    - Rolling molten glass in powdered color or *frit* adds color. Cane and *murrine* expose colors and patterns when cut across.
+    - Lampworkers usually work on a smaller scale, manipulating preformed rods and tubes with a torch. Modern oxygen–propane or natural-gas flames can work both furnace glass and the low-expansion borosilicate used for scientific glassware.
+
+    #sec[History]
+    - Syrian craftsmen from Sidon and Babylon invented glassblowing between 27 BC and 14 AD; Romans adopted it.
+    - The Indo-Pacific beads predate the earliest glassblowing evidence by more than 2500 BP. Blowing formed a cavity before the glass was drawn into a bead.
+    - Single-piece molds pull out in one motion and suit storage and transport vessels. Segmented molds permit more sophisticated modeling; Taylor and Hill’s tests favored bronze over plaster or wood for high relief.
+
+    #fig("figure.svg", caption: [Free-blowing dominated glassforming until the late 19th century.])
+
+    #note[Source: Wikipedia contributors, “Glassblowing.”]
+  ],
+)
+
+#sec[From a gather to a bubble]
+- Inflation works because glass is viscous enough to hold its shape while cooling gradually. A lower natron flux concentration would make molten glass stiffer; thinner walls cool faster than thicker ones, which helps the bubble retain its shape rather than blow through.
+
+#sec[Free-blowing and mold-blowing]
+- In *free-blowing*, short puffs form an elastic interior skin. Rotating, swinging and reheating the pipe lets the worker shape the vessel; the Portland vase experiment shows how a blue gather could be dipped in white glass, inflated and then stretched.
+- In *mold-blowing*, the interior determines the shape and texture. The Roman leaf beaker was blown in a three-part mold with foliage relief. Multi-piece molds permit more sophisticated modeling; single-piece molds pull out in one motion and suit storage and transport vessels.
+```

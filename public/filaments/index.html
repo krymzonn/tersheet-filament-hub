@@ -8,35 +8,60 @@
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="filaments/theme.css">
   <link rel="stylesheet" href="filaments/guide.css">
+  <link rel="stylesheet" href="filaments/covers.css">
   <link rel="stylesheet" href="filaments/lessons.css">
   <link rel="stylesheet" href="filaments/ember.css">
   <link rel="stylesheet" href="filaments/ember-press.css">
   <link rel="stylesheet" href="filaments/release.css">
+  <script src="filaments/compact.js"></script>
 </head>
 <body>
-  <header id="studio" data-title="Filaments / Espresso" data-ember="routing"></header>
+  <header id="studio" data-title="Filaments / Showcase-16" data-ember="routing"></header>
   <script src="studio.js"></script>
   <main>
     <div class="mast">
       <div>
-        <p class="tag">Showcase-16 / Espresso</p>
+        <p class="tag">Showcase-16 / H200 replays</p>
         <h1>Filaments<span>.</span></h1>
       </div>
-      <p class="lead">What changes when a model visits the same layers twice more? Follow eight experts at a time through a real replay of Inkling-2-Mini.</p>
+      <p class="lead">For each piece of text, a router picks 8 of 128 experts. What changes when the model visits the same layers twice more?</p>
     </div>
+    <nav class="chooser" aria-label="Guide selection">
+      <div class="browse-modes">
+        <div id="browse-by" role="group" aria-label="Browse guide cards">
+          <button data-by="guide" aria-pressed="true">Guided tour</button>
+          <button data-by="question" aria-pressed="false">By question</button>
+          <button data-by="article" aria-pressed="false">By article</button>
+        </div>
+        <button id="covers" aria-label="Covers · choose an article">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/>
+          </svg><span>Covers</span>
+        </button>
+      </div>
+      <div class="pick">
+        <button id="back" aria-label="Previous selection">←</button>
+        <select id="document" aria-label="Article"></select>
+        <select id="question" aria-label="Question" hidden></select>
+        <button id="forward" aria-label="Next selection">→</button>
+      </div>
+      <span id="stats"></span>
+      <a id="pairs" href="filaments/pairs.html">Paper pairs ↗</a>
+    </nav>
     <section id="guide-cards" aria-label="Guided replay"></section>
     <div class="path-head" id="explore" tabindex="-1">
-      <h2>Explore freely</h2>
+      <h2>Explore freely · <span id="subject"></span></h2>
       <a href="#guide-cards">↑ Guide cards</a>
     </div>
+    <div id="free-picker"></div>
     <nav class="openings" aria-label="Open an instrument">
       <a href="filaments/index.html?view=1">Twin braid ↗</a>
+      <a data-preset="token" data-view="4" href="filaments/index.html?view=4">Fine threads ↗</a>
       <a href="filaments/index.html?view=1&amp;scope=map">Difference map ↗</a>
-      <a href="filaments/index.html?view=1&amp;layer=17#fine">Fine threads ↗</a>
-      <a href="filaments/index.html?view=2&amp;src=1717&amp;layer=17&amp;visit=1&amp;pin=104">Pin drop ↗</a>
-      <a href="filaments/index.html?view=3&amp;out=103&amp;layer=17&amp;visit=0">Footnotes ↗</a>
-      <a href="filaments/readers.html?layer=17&amp;out=103">Four readers ↗</a>
-      <a href="filaments/readers.html?layer=17&amp;out=103&amp;draftView=repeat">Read the draft ↗</a>
+      <a data-preset="refine" href="filaments/index.html?view=2">Pin drop ↗</a>
+      <a data-preset="attention" href="filaments/index.html?view=3">Footnotes ↗</a>
+      <a data-preset="agree" href="filaments/readers.html">Four readers ↗</a>
+      <a data-preset="settle" href="filaments/readers.html?draftView=repeat">Read the draft ↗</a>
     </nav>
     <section class="more">
       <div>
@@ -45,7 +70,8 @@
       </div>
       <div>
         <h2>What was measured?</h2>
-        <p>Twin braid counts all 2,883 article tokens. Detailed source and attention controls use excerpts. Four readers covers all 1,151 predictions in the same draft. Ters-5passD2 wrote it at seed 42; the other models replayed those exact words.</p>
+        <p id="extent"></p>
+        <p>Card examples were chosen after inspecting replays to make changes visible. The eight marks on a single token are examples, not typical rates. Draft percentages include all predictions.</p>
       </div>
     </section>
     <nav class="research-links" aria-label="Tersheet research and data">
@@ -56,11 +82,17 @@
     </nav>
     <footer>
       <span>Filaments / Tersheet · H200 replay</span>
-      <a href="https://en.wikipedia.org/wiki/Espresso" target="_blank" rel="noopener">Espresso · English Wikipedia contributors ↗</a>
+      <a id="credit" target="_blank" rel="noopener"></a>
       <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0 ↗</a>
     </footer>
   </main>
-  <script src="filaments/probe-example.js"></script>
+  <script src="filaments/cases.js"></script>
+  <script src="filaments/highlights.js"></script>
+  <script src="filaments/models.js"></script>
+  <script src="filaments/proofs/catalog.js"></script>
+  <script src="filaments/ratings.js"></script>
+  <script src="filaments/covers.js"></script>
   <script src="filaments/lessons.js"></script>
+  <script src="filaments/browse.js"></script>
 </body>
 </html>

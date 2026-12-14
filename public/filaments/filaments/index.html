@@ -14,26 +14,25 @@
   <link rel="stylesheet" href="switches.css">
   <link rel="stylesheet" href="runbar.css">
   <link rel="stylesheet" href="dials.css">
-
   <link rel="stylesheet" href="lessons.css">
   <link rel="stylesheet" href="layer-strip.css">
   <link rel="stylesheet" href="ember.css">
-
   <link rel="stylesheet" href="ember-press.css">
   <link rel="stylesheet" href="release.css">
+  <link rel="stylesheet" href="sections.css">
+  <script src="compact.js"></script>
 </head>
 <body>
-  <header id="studio" data-title="Filaments" data-variants="Twin braid|Pin drop|Footnotes" data-ember="routing"></header>
+  <header id="studio" data-title="Filaments" data-variants="Twin braid|Pin drop|Footnotes|Fine threads" data-ember="routing"></header>
   <script src="../studio.js"></script>
-
   <main>
     <p id="loading" role="status">Opening the first replay…</p>
-    <section id="fault" role="alert" hidden><h1>Couldn’t open this reel.</h1><p></p><a href="../index.html">Guide cards →</a></section>
+    <section id="fault" role="alert" hidden><h1>Couldn’t open this reel.</h1><p></p><a href="../index.html">Back to Guide Cards →</a></section>
     <div id="workspace" hidden>
       <header class="mast">
         <div class="doc">
           <label class="tag" for="doc" id="edition"></label>
-          <h1><select id="doc" disabled></select><span aria-hidden="true">⌄</span></h1>
+          <h1><select id="doc"></select><span aria-hidden="true">⌄</span></h1>
         </div>
         <div id="pitch"><h2 id="question"></h2><p id="subhead"><span id="description"></span></p></div>
         <div class="runs">
@@ -47,17 +46,18 @@
           </div>
         </div>
       </header>
-      <div id="shuttle-top"></div>
-      <section class="shuttle" aria-label="Text selection">
+      <section class="shuttle" id="timeline" aria-label="Text selection">
         <div class="shuttle-nav">
           <div id="partition" role="group" aria-label="Token stream">
             <button data-stream="s">Article</button>
             <button data-stream="g">Output</button>
           </div>
           <span id="context"></span>
-          <button id="find" class="link">Find text</button>
-          <button id="home-token" class="link">Starting word</button>
-          <button id="jump" class="link"></button>
+          <div class="timeline-actions">
+            <button id="find" class="link">Find text</button>
+            <button id="home-token" class="link">Starting word</button>
+            <button id="jump" class="link"></button>
+          </div>
         </div>
         <div id="ribbon">
           <button id="prev" aria-label="Previous token">←</button>
@@ -65,7 +65,16 @@
           <button id="next" aria-label="Next token">→</button>
         </div>
         <div class="transport">
-          <button id="play" aria-pressed="false">▶ Play</button>
+          <div class="player" role="group" aria-label="Token playback">
+            <button id="play" type="button" aria-pressed="false">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M3 1.5v13L14 8Z"/><path d="M2.5 2h4v12h-4zm7 0h4v12h-4z"/>
+              </svg><span>Play</span>
+            </button>
+            <select id="speed" aria-label="Playback speed" title="Playback speed">
+              <option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option>
+            </select>
+          </div>
           <input id="position" type="range" aria-label="Token position">
           <span id="counter"></span>
         </div>
@@ -73,20 +82,13 @@
       <div id="controls">
         <div class="strands" id="layers" role="group" aria-label="Physical layer"></div>
         <div id="main-mode" class="switch" role="group" aria-label="Braid scope">
-          <button data-scope="all">Article</button><button data-scope="paragraph">Paragraph</button><button data-scope="token">Token</button>
-          <button data-scope="outputs">Outputs</button><button data-scope="map">Map</button>
+          <button data-scope="all">Article</button><button data-scope="paragraph" aria-controls="timeline" title="Follow the timeline by paragraph">Paragraph</button><button data-scope="token" aria-controls="timeline" title="Follow the timeline by token">Token</button>
+          <button data-scope="outputs">Outputs</button><button data-scope="map" aria-controls="timeline" title="Follow a position on the map">Map</button>
         </div>
         <div id="visits" class="strands" role="group" aria-label="Replay visit"></div>
       </div>
       <div id="same-model" hidden></div>
       <div id="instrument" aria-busy="false"></div>
-      <section id="fine" hidden>
-        <div class="fine-title"><div><p class="tag">Fine threads · one source token</p><h2>Every expert has a place.</h2></div>
-          <p>Both scales run from E0 to E127. Follow the eight bright threads from your word to the experts the router chose. The finer lines show neighboring tokens.</p>
-        </div>
-        <div id="shuttle-bottom"></div>
-        <div id="thread-detail"></div>
-      </section>
       <div id="announce" role="status" class="sr"></div>
       <section id="tray">
         <button id="read" class="link">Read the article</button>
@@ -96,7 +98,7 @@
         <a id="guide">Tool gallery ↗</a>
       </section>
       <div id="sharebox" hidden><span>Copy this local address:</span> <input id="address" aria-label="Address of this view" readonly></div>
-      <details id="explain">
+      <details id="explain" data-section="Methods">
         <summary>How to read this experiment · evidence &amp; limits</summary>
         <div class="method">
           <section><h3>One article at a time</h3>
@@ -123,7 +125,7 @@
       <a href="https://huggingface.co/datasets/krymzonn/inkling2-tersheet-cohort3-data" target="_blank" rel="noopener">Dataset ↗</a>
       <a href="https://huggingface.co/krymzonn/inkling2-tersheet-cohort3/raw/main/router_design.json" target="_blank" rel="noopener">Router design · JSON ↗</a>
     </nav>
-    <footer><span>Filaments / Tersheet &nbsp; · &nbsp; H200 replay</span><a id="credit" rel="noopener" target="_blank"></a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></footer>
+    <footer><span>Filaments / Tersheet &nbsp; · &nbsp; H200 replay</span><a id="credit" rel="noopener" target="_blank"></a><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a><a id="ember" target="_blank" rel="noopener">Routing in Ember ↗</a></footer>
     </div>
   </main>
   <dialog id="drawer">
@@ -132,7 +134,6 @@
     <div id="body"></div>
   </dialog>
   <script src="reels.js"></script>
-  <script src="release.js"></script>
   <script src="charts.js"></script>
   <script src="map.js"></script>
   <script src="bank.js"></script>
@@ -143,9 +144,11 @@
   <script src="models.js"></script>
   <script src="switches.js"></script>
   <script src="dials.js"></script>
-  <script src="probe-example.js"></script>
+  <script src="cases.js"></script>
+  <script src="highlights.js"></script>
   <script src="tools.js"></script>
   <script src="lessons.js"></script>
+  <script src="sections.js"></script>
   <script src="layer-strip.js"></script>
   <script src="filaments.js"></script>
 </body>

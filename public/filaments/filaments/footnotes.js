@@ -56,6 +56,10 @@ window.footnotes=ctx=>{
         </div>
         <div class="para-nav" role="group" aria-label="Highest-mass paragraphs">${sorted.slice(0,5).map(({i,w})=>C.action("paragraph",i,`¶${i+1} <small>${pct(w)}</small>`,"",i===chosen)).join("")}</div>
         <blockquote id="excerpt" tabindex="0">${text?extract():"No printed text."}</blockquote>
+        <div class="output-compare">
+          <span>Compare with the draft at “${esc(phrase)}”</span>
+          <button type="button" data-action="output" aria-haspopup="dialog" aria-controls="drawer">View output ↗</button>
+        </div>
         <div class="keys">
           <p class="tag">Top five source tokens · all paragraphs</p>
           <div>${row.keys.map(({idx,w})=>{
@@ -63,10 +67,10 @@ window.footnotes=ctx=>{
             return C.action("key",idx,`<b>${esc(textOf(t))}</b> <small>¶${t[2]+1} · ${pct(w,2)}</small>`,"",chosen===t[2]);
           }).join("")}</div>
         </div>
-        <div class="under">${inRange?C.action("source",first,"Braid the source token →","link"):"<span>Outside the source excerpt</span>"}${C.action("query",q,"Inspect the output query →","link")}</div>
+        <div class="under">${inRange?C.action("source",first,"Braid the source token →","link"):"<span>Outside this source excerpt</span>"}${C.action("query",q,"Inspect the output query →","link")}</div>
       </section>
     </div>
-    <div class="attention-split">
+    <div class="attention-split" id="attention-split" data-section="Heads">
       <div>
         <div class="under"><h3>The whole probability</h3><span>24-head mean</span></div>
         <div class="stack">${groups.map((name,i)=>`<i style="background:${colors[i]};width:${100*row.mass[i]}%"></i>`).join("")}</div>
@@ -139,13 +143,14 @@ window.footnotes=ctx=>{
     let top=-1,target=q;
     for(let i=lo;i<hi;i++){
       if(!/[\p{L}\p{N}]/u.test(run.g[i][0]))continue;
-      const j=((s.visit*2+(s.layer===17?1:0))*(hi-lo)+i-lo)*144;
-      let value=0;for(let h=0;h<24;h++)value+=input.mass[j+6*h+1];
+      const j=(i-lo)*144;
+      let value=0;for(let h=0;h<24;h++)value+=input[s.visit].mass[j+6*h+1];
       if(value>top){top=value;target=i;}
     }
     change({out:target,para:-1});
   }
   function activate(a,val){
+    if(a==="output")ctx.read("g");
     if(a==="visit")change({visit:+val,para:-1});
     if(a==="paragraph")change({para:+val});
     if(a==="key")change({para:doc.s[+val][2]});

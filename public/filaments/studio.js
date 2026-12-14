@@ -19,6 +19,7 @@
     if (link.hidden) return link.removeAttribute("href");
     const target = new URL(page,root);
     target.search = new URLSearchParams(params);
+    if(id==="guide"&&new URL(location.href).searchParams.get("tour")==="first")target.searchParams.set("tour","first");
     link.href = target.href;
   };
   header.innerHTML = `
@@ -58,7 +59,7 @@
   }
   function render() {
     const n = new URL(location.href).searchParams.get("view");
-    const view = /^[1-3]$/.test(n) ? n : "1";
+    const view = location.hash==="#fine"&&n==="1"?"4":/^[1-4]$/.test(n) ? n : "1";
     document.documentElement.dataset.view = view;
     for (const button of group.children) {
       button.setAttribute("aria-pressed", String(button.dataset.view === view));
@@ -78,6 +79,7 @@
     button.append(number, " ", label);
     button.addEventListener("click", () => {
       const url = new URL(location.href);
+      if(url.hash==="#fine")url.hash="";
       url.searchParams.set("view", button.dataset.view);
       try {
         history.replaceState(history.state, "", url);

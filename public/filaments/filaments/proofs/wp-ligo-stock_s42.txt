@@ -1,0 +1,41 @@
+kos
+```plot
+{"kind":"timeline","events":[{"at":"1967","label":"Weiss MIT prototype"},{"at":"1988","label":"R&D funding"},{"at":"1994","label":"Barish director"},{"at":"2002","label":"Initial LIGO starts"},{"at":"2015","label":"Advanced LIGO O1"},{"at":"2016","label":"GW150914"},{"at":"2017","label":"Nobel Prize"},{"at":"2019","label":"O3 begins"},{"at":"2023","label":"O4 begins"}]}
+```
+* Central claim: LIGO evolved from a 1980s-90s fraught proposal into the first direct detector of cosmic gravitational waves
+  * Claim develops: 4 km interferometers, two US sites, 10 ms arrival-time difference
+  * Initial LIGO 2002–2010: no detections
+  * Advanced LIGO O1 2015: GW150914 (14 Sep 2015), ~30+30 Msun BH merger, 1.3 Gly
+  * O2 2016–2017: 8 detections, first NS merger GW170817
+  * O3 2019–2020: first NS-BH merger; COVID stop
+  * O4 2023: 160–190 Mpc BNS goal; LIGO-India planned
+  * 2017 Nobel: Weiss, Barish, Thorne
+  * 90 detections total; LSC >1000 scientists + 440k Einstein@Home
+  * Key relationship: timeline from 1967 prototype to 2023 O4
+```
+typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [LIGO], subtitle: [Direct gravitational-wave detection], right: [LIGO | GRAVITATIONAL WAVES])
+
+#sec[Thesis]
+*LIGO turned a decades-long bet into the first direct detection of cosmic gravitational waves.*
+
+#sec[Detection milestones]
+- 1967: Weiss MIT prototype; 1988 R&D funded; 1994 Barish director
+- 2002–2010: Initial LIGO, no detections
+- 2015: Advanced LIGO O1; 11 Feb 2016 GW150914 (~30+30 Msun BH, 1.3 Gly)
+- 2017: Nobel (Weiss, Barish, Thorne); O2 8 detections incl. first NS merger GW170817
+- 2019–2020: O3 first NS-BH merger; COVID stop
+- 2023: O4 begins; 160–190 Mpc BNS sensitivity goal
+- 90 detections total; LSC >1000 scientists, 440k Einstein@Home users
+
+#sec[Instrument]
+- 2 sites, Hanford WA + Livingston LA; 3,002 km apart; 4 km L-shaped arms
+- Michelson, Gires–Tournois etalons, 1064 nm Nd:YAG, 20 W pre-stabilized laser
+- Fabry–Pérot cavities: effective path ~1,200 km; 100 kW cavity power
+- Signals ~10⁻²² strain; noise ~10⁻²⁰; SNR ~20
+- 10 ms arrival-time difference enables trilateration
+
+#fig("figure.svg", caption: [LIGO timeline from prototype to O4])
+
+#note[Source: Wikipedia, LIGO]

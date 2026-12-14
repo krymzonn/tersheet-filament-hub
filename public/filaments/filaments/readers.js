@@ -17,7 +17,7 @@
     metric:choose("metric",["picks","largest"]),pair:num("pair",0,5,0),out:num("out",0,99999,-1),pin:num("pin",0,127,-1)};
   let catalog,rows,doc,row,draft,routes,att,revision=0,positions,visits,leaders,rates,changes,pin;
   const pass=i=>s.stage==="final"?"P2":s.stage==="first"?"P0":i<2?"P1":"P1a";
-  const index=(i,k)=>((i*3+(s.stage==="final"?2:Number(s.stage==="middle")))*row.generated+k-draft.gr[0])*8;
+  const index=(i,k)=>(reels.matchedIndex(visits[i])*row.generated+k-draft.gr[0])*8;
   const power=j=>routes.expert_l2[j]*reels.mix(routes.mix[j]);
   const slots=(i,k)=>{
     const base=index(i,k);
@@ -74,8 +74,11 @@
     $("doc").value=s.doc;
     layerControl.sync(s.layer);
     seedControl.sync(s.seed,available.map(r=>r.seed));
-    $("return").href=link({scope:"outputs"});
-    window.studyLink("guide","index.html#explore",{doc:s.doc});
+    $("summaries").hidden=available.length===3;
+    $("summaries").href="pairs.html?"+new URLSearchParams({doc:s.doc,draft:s.seed,matchedLayer:s.layer})+"#matched";
+    $("return").href=link({scope:window.compactReplay?"all":"outputs"});
+    if(window.compactReplay)$("return").textContent="Twin braid · source ↗";
+    window.studyLink("guide","index.html",{doc:s.doc});
     if(!$("guide").hidden)document.querySelector(".studio-sign").href=$("guide").href;
     const selection=available.find(r=>r.seed===s.seed);
     if(!rows.length)return unavailable("No verified four-reader drafts are available in this edition. Open Twin braid to explore the original drafts.");
@@ -90,7 +93,7 @@
     if(ticket!==revision)return;
     const run=d.runs[`v5dpo2_s${s.seed}`],n=selection.generated;
     if(selection.arms.join()!==arms.join()||selection.hashes[3]!==run.data||n!==run.gr[1]-run.gr[0]||
-      [r.ids,r.mix,r.expert_l2].some(v=>v.length!==12*n*8))throw Error("Reels do not match the selected draft.");
+      [r.ids,r.mix,r.expert_l2].some(v=>v.length!==reels.matchedVisits*n*8))throw Error("Reels do not match the selected draft.");
     doc=d;row=selection;draft=run;routes=r;att=a;
     document.title=`${doc.title} · Four readers / Filaments`;
     $("page").hidden=!run.proof;$("page").href=`${reels.library}/${s.doc}-v5dpo2_s${s.seed}.webp`;
@@ -112,13 +115,19 @@
     if(mini||!all.some(k=>draft.g[k][2]===s.region))s.region="all";
     $("region").hidden=mini;
     positions=s.region==="all"?all:all.filter(k=>draft.g[k][2]===s.region);
+    syncVisit(s.stage);
     if(!positions.includes(s.out)){
       s.out=positions.includes(draft.gf)?draft.gf:positions[0];
       if(!draft.g[s.out][0].trim())s.out=positions.find(k=>k>=s.out&&text(draft.g[k])===draft.g[k][0].trim())??s.out;
     }
-    for(const key of ["region","metric","stage"])for(const b of $(key).children){
+    for(const key of ["region","metric","stage"])for(const b of $(key).querySelectorAll("button")){
       b.setAttribute("aria-pressed",b.dataset.value===s[key]);
-      if(key==="region")b.disabled=b.dataset.value!=="all"&&!all.some(k=>draft.g[k][2]===b.dataset.value);
+      if(key==="region"){
+        const n=b.dataset.value==="all"?all.length:all.filter(k=>draft.g[k][2]===b.dataset.value).length;
+        b.disabled=!n;
+        b.querySelector("b").textContent=fmt(n);
+        b.title=`${fmt(n)} predictions`+(b.dataset.value==="all"?" including delimiters and any unclassified tokens":"");
+      }
     }
     visits=models.map((_,i)=>s.stage==="final"?offsets[i+1]-1:offsets[i]+Number(s.stage==="middle"));
     rates=models.map((_,i)=>{
@@ -151,7 +160,10 @@
       $("contrast").dataset.val=contrast;
       $("contrast").textContent=`Compare ${models[a]} / ${models[b]}: same top eight in a different order, but only ${fmt(changes[contrast].agree)} of ${fmt(positions.length)} identical sets →`;
     }
-    $("denominator").textContent=`${fmt(positions.length)} ${mini?"excerpt ":""}predictions · % ${s.metric==="picks"?"selecting each expert":"where each expert was largest"} · top eight shown`;
+    const visit={first:"Opening (P0)",middle:"Middle entry (P1 / P1a)",final:"Final (P2)"}[s.stage];
+    const region={all:"Whole draft",outline:"Outline",typst:"Typst"}[s.region];
+    const count=s.region==="all"?fmt(positions.length):`${fmt(positions.length)} of ${fmt(all.length)}`;
+    $("denominator").textContent=`L${s.layer} · ${visit} × ${region} · ${count} predictions · % ${s.metric==="picks"?"selecting each expert":"where each expert was largest"}`;
     $("models").innerHTML=models.map((name,i)=>`<div><strong>${name}</strong><span>${pass(i)} · ${i===3?"own":"forced"}</span></div>`).join("");
     braid();compare();detail();
   }
@@ -160,11 +172,11 @@
     const step=small?43:45,h=step*8+10,box=Math.min(small?52:76,w/4-12);
     const X=i=>w*(i+.5)/4,Y=j=>5+(j+.5)*step;
     pin=s.pin<0?leaders[3][0]:s.pin;
-    const ids=[...new Set(leaders.flat())];
+    const colorFor=C.braidColors(leaders);
     let svg=C.start(w,h),buttons="",hot="";
     for(let j=0;j<8;j++)svg+=C.line(0,Y(j),w,Y(j),"var(--rule)",1,'stroke-dasharray="2 4"');
     leaders.forEach((list,i)=>list.forEach((e,j)=>{
-      const color=e===pin?"var(--pin)":C.palette[ids.indexOf(e)%C.palette.length];
+      const color=e===pin?"var(--pin)":colorFor(e);
       const count=rates[i][e],rate=count/positions.length;
       const label=`E${e} ${pct(rate)} · ${models[i]} · ${fmt(count)} of ${fmt(positions.length)} predictions`;
       buttons+=C.btn("pin",e,label,`<span style="--hue:${color}">E${e} <small>${pct(rate)}</small></span>`,100*X(i)/w,Y(j),box,step-5,"",e===pin);
@@ -180,6 +192,7 @@
     plate.innerHTML=svg+hot+"</svg>"+buttons;
     if(focused>=0)plate.querySelectorAll("button")[focused]?.focus({preventScroll:true});
     $("expert").value=pin;
+    $("followed").textContent=`E${pin}`;
     $("trace").replaceChildren(...rates.map((r,i)=>{
       const cell=document.createElement("span");
       cell.textContent=pct(r[pin]/positions.length);
@@ -218,7 +231,7 @@
     $("prev").disabled=i===0;$("next").disabled=i===positions.length-1;
     $("position").max=positions.length-1;$("position").value=i;
     $("position").style.setProperty("--fill",`${100*i/Math.max(1,positions.length-1)}%`);
-    $("counter").textContent=`${fmt(i+1)} / ${fmt(positions.length)}`;
+    $("counter").innerHTML=`<b>${fmt(i+1)}</b> / ${fmt(positions.length)}`;
     $("position").setAttribute("aria-valuetext",`${i+1} of ${positions.length}: ${text(token)}`);
     const inRibbon=$("words").contains(document.activeElement);
     $("words").replaceChildren();
@@ -243,7 +256,7 @@
     });
     $("picks").innerHTML=readings.join("");
     $("paragraph").textContent=att?"Select an article reading above to see its leading source paragraph.":"Source attention is recorded at L11 and L17.";
-    $("attention").hidden=!att||s.out<doc.outputExcerpt[0]||s.out>=doc.outputExcerpt[1];
+    $("attention").hidden=!att||!!draft.excerpt&&(s.out<draft.excerpt[0]||s.out>=draft.excerpt[1]);
     $("attention").href=link({view:3,visit:visits[3]-offsets[3],out:s.out});
     remember();
     showDraft();
@@ -264,19 +277,23 @@
     s.out=positions[i];compare();detail();
   }
   function reload(reset){
-    s.pin=-1;
+    if(!reset)s.pin=-1;
     if(reset)s.out=-1;
     const pending=load(reset),ticket=revision;
     pending.catch(err=>{if(ticket===revision)fail(err);});
   }
-  $("doc").onchange=e=>{s.doc=e.target.value;reload(true);};
+  $("doc").onchange=e=>{if(!window.changeGuidedArticle(e.target.value)){s.doc=e.target.value;reload(true);}};
   const layerControl=window.layerStrip($("layers"),{
     onPick:layer=>{s.layer=layer;reload(false);}
   });
-  for(const key of ["region","metric","stage"])$(key).onclick=e=>{
-    if(!document.documentElement.dataset.ready||!e.target.dataset.value)return;
-    s[key]=e.target.dataset.value;render();
-  };
+  function filter(key,value){
+    if(!document.documentElement.dataset.ready||!value)return;
+    s[key]=value;render();
+  }
+  for(const key of ["region","metric","stage"])$(key).onclick=e=>filter(key,e.target.closest("button")?.dataset.value);
+  const syncVisit=window.segmentSwitch($("aligned"),"Draft","visit",[
+    ["first","Opening · P0"],["middle","Middle entry · P1 / P1a"],["final","Final · P2"]
+  ],value=>filter("stage",value));
   function select(e){
     s.pin=e;braid();
     for(const b of $("picks").querySelectorAll("[data-action=pin]"))b.setAttribute("aria-pressed",+b.dataset.val===e);
@@ -334,7 +351,7 @@
     $("seed-control").firstElementChild.classList.add("strands");
     if(!catalog.some(r=>r.id===s.doc))s.doc=rows[0]?.doc||catalog[0].id;
     await document.fonts.ready;
-    await load(true);
+    await load(!params.has("seed"));
     if(location.hash==="#detail")$("detail").scrollIntoView();
   })().catch(fail);
 })();

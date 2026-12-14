@@ -1,0 +1,52 @@
+```kos
+! One hand crank advances the date and jointly advances Sun and Moon; the operator reads the lunar phase and eclipse timing from the dials.
+* Crank drives the large front gear; date pointer advances about 78 days per rotation.
++ Two front scales: zodiac divided into 12 equal 30-degree signs; Egyptian month names on the movable ring.
++ Sun and Moon positions read from the ecliptic; zodiac sectors equal by convention, not constellation width.
++ Lunar pointer follows an epicyclic gear arrangement and a 8.88-year cycle of lunar-orbit precession.
++ Crank-driven differential gear rotates the half-white, half-black ball on the lunar pointer to indicate phase.
+* Two spirals use pointers with followers; at each end, move the follower to the other end of the spiral.
++ Metonic: 235 synodic months in 19 tropical years; five pointer rotations; Corinthian month names.
++ Saros: 223 synodic months, about 18 years; glyphs give eclipse type, month day and hour.
++ Exeligmos: 54 years; pointer indicates 0, 8 or 16 hours to add to the Saros hour.
++ Games: four sectors for crown games and Naa and the Halieia of Rhodes; only counterclockwise pointer.
+* Known fragments: 82; seven mechanically significant, 16 with partial inscriptions.
+] Ring count debated: 365 days assumed; 354 intervals also supported.
+] Venus and Saturn synodic-cycle numbers found on inscriptions, not a known display.
+] Planet displays inferred from unidentified gearing; no planetary pointer survives.
+```
+
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(
+  title: [Antikythera mechanism],
+  subtitle: [One crank, paired dials],
+  meta: "MECHANICS | GREEK ASTRONOMY",
+  right-share: 57%,
+  right: [
+    #sec[Reading the dials]
+    - #ledger(2, [Dial], [Read],
+      [Metonic], [Lunar month, new moon to new moon, to within about a week],
+      [Saros], [Eclipse type, month day and hour],
+      [Exeligmos], [Add 0, 8 or 16 hours to the Saros hour],
+      [Games], [Crown games and the Naa and Halieia of Rhodes],
+    )
+    - On the Saros dial, move the follower to the other end of the spiral at each end of its track.
+    - The Games dial has no year pointer. Its four sectors each pair the crown games with the Naa and the Halieia of Rhodes.
+
+    #sec[What survives]
+    - Known fragments: 82. Seven carry the main gears and inscriptions; 16 smaller pieces carry partial inscriptions.
+    - The ring count remains debated. The 365-day Egyptian calendar was long assumed; evidence for 354 intervals also fits the lunar-phase and intercalation readings.
+    - Venus and Saturn numbers occur on inscriptions but have no known dial. A 63-toothed gear is the one unidentified piece; proposals for planetary displays remain speculative.
+  ],
+)
+#sec[One turn, several readings]
+- Turn the crank to advance the date pointer by about 78 days per rotation. The crank also drives the gears that advance the Sun and Moon. The operator reads the lunar phase and eclipse timing from the dials.
+
+#sec[Front dials]
+- The zodiac scale has 12 equal 30-degree sectors, not constellation boundaries. The movable Egyptian ring runs in a channel.
+- A lunar pointer gives the Moon’s position on the ecliptic. An epicyclic arrangement approximates its faster motion near perigee; the orbit precesses in about 8.88 years.
+- A crank-driven differential gear rotates the ball on the lunar pointer. Half white and half black, it shows the phase.
+
+#note[Source: Wikipedia contributors, “Antikythera mechanism.”]
+```

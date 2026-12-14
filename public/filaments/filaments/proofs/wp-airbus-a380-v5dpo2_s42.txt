@@ -1,0 +1,81 @@
+````kos
+! A380’s double-deck volume outperformed the 747-400 on seat-distance, but point-to-point flying shifted demand toward smaller twinjets.
+* Projected 15% lower operating costs than the 747-400; 2000 launch targeted 15–20%.
+  [ Announcement: Farnborough 1990; 50 firm orders from six launch customers. ]
+* 2000 launch: €10.7 billion; first completed A380: €11–14 billion; 2014 estimate: $25 billion.
+  [ 2015: Airbus €15 billion; analysts at least €5 billion more. ]
+* 98,000 wires and 40,000 connectors; concurrent design and production; per-airline customisation; weak configuration control.
+  - 2005: six-month delay, deliveries in 2009 cut to 90–100.
+  - 2006: 13 deliveries in 2008, 25 in 2009, full rate in 2010.
+  - 2009: 10 of 14 delivered; 2010: 18 of 20 due to engine availability.
+* Flights: Singapore Airlines, 25 October 2007; Emirates, August 2008; Qantas, October 2008.
+  [ Singapore: 20% less fuel per seat-mile than its 747-400 fleet; Emirates: 97% technical dispatch reliability. ]
+* Cracked fittings: 20 aircraft with over 1,300 flights; inspected within 6 weeks or 84 flights, or within 4 days or 14 flights.
+  ] Qantas Flight 32: engine failure; over $130 million in Airbus-borne repairs.
+* 2016: 12 planned in 2018, down from 27 deliveries in 2015.
+  [ 2017: 15 deliveries; 2019: eight; 2020: six. ]
+* Emirates dropped 39 orders in February 2019; replacement: 40 A330-900s and 30 A350-900s.
+  [ 17 orders remained: 14 Emirates, 3 All Nippon Airways. ]
+* 525 typical in three classes; 853 certified maximum: 538 main deck, 315 upper deck.
+  [ 2007: 30 fewer passengers for more range. ]
+* Test MSN5000: failed at 145% of limit load; required 150%; 30 kg added.
+  [ Evacuation test, 26 March 2006: 8 of 16 exits blocked; 853 passengers and 20 crew in 78 seconds. ]
+* 1990 Farnborough: double-deck A3XX proposal; Boeing joint feasibility study abandoned in July 1995.
+  [ 2016: 12 planned in 2018, down from 27 deliveries in 2015. ]
+* Boeing 777X: Qatar Airways’ planned switch from 2024.
+* F-WWOW: unveiled 18 January 2005; first flight 27 April 2005; EASA and FAA certificates 12 December 2006.
+* A380F: freighter suspended; all orders cancelled.
+* Assembled in Toulouse; furnished and painted in Hamburg; 251th and last delivery to Emirates, 16 December 2021.
+```plot
+{"kind":"bar","measure":"A380 deliveries","unit":"aircraft","items":[{"label":"2009","value":10},{"label":"2010","value":18},{"label":"2011","value":26},{"label":"2015","value":27},{"label":"2017","value":15}]}
+```
+````
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [Airbus A380], subtitle: [Volume versus route networks], meta: "AIRCRAFT | PRODUCTION AND AIRLINES", right: [
+  #sec[Certification]
+  - F-WWOW was unveiled in Toulouse on 18 January 2005; it flew for the first time on 27 April 2005. EASA and the FAA issued certificates for the A380-841 and A380-842 on 12 December 2006.
+  - Wing test MSN5000 failed at 145% of the limit load; certification required 150%. Airbus added 30 kg (66 lb) to the wing.
+  - In the evacuation test on 26 March 2006, eight of the 16 exits were randomly blocked. Eight hundred fifty-three mixed passengers and 20 crew exited the darkened aircraft in 78 seconds; the required time was 90 seconds.
+  - The A380F freighter was suspended while Airbus prioritised the passenger version. All freighter orders were cancelled.
+
+  #sec[A380 and the 777X]
+  - In 2012, Airbus increased the maximum take-off weight by 6 t from the initial variant; the range at current payloads extended to around 15,400 km.
+  - Lufthansa retired six of its 14 A380s in 2019 due to unprofitability. Qatar Airways announced a switch to the Boeing 777X starting from 2024.
+  - Emirates dropped an order for 39 A380s in February 2019. It replaced the order with 40 A330-900s and 30 A350-900s. Airbus had 17 more orders to complete: 14 for Emirates and three for All Nippon Airways.
+  - The final A380 made its first flight on 17 March 2021 and flew from Toulouse to Hamburg for cabin outfitting. Emirates received it on 16 December 2021 as the 251st and last A380 delivered by Airbus.
+
+  #sec[Assembly and painting]
+  - Airbus assembled the A380 at its Jean-Luc Lagardère Plant in Toulouse. After assembly, the aircraft flew to Hamburg-Finkenwerder for cabin outfitting and painting.
+  - The Hamburg to Saint-Nazaire shipment carried the front and rear fuselage sections. Wings manufactured at Broughton in North Wales were loaded at Mostyn. The ship exchanged the fuselage sections for larger assembled sections in Saint-Nazaire. The ship unloaded in Bordeaux; barges then took the belly and tail sections from Cádiz to Langon. Oversize road convoys delivered the parts to Toulouse.
+  - Some components moved by specialised road and water transport; some moved by the A300-600ST Beluga.
+])
+
+#sec[The A380’s first test flight]
+- F-WWOW, equipped with Rolls-Royce Trent 900 engines, took off from Toulouse–Blagnac with six crew. Chief test pilot Jacques Rosay said flying the A380 had been “like handling a bicycle.”
+
+#sec[Wiring and deliveries]
+- Each aircraft had 98,000 wires and 40,000 connectors. Airbus was designing and producing concurrently, customising the interiors for each airline and struggling with configuration control.
+- In June 2005, Airbus announced a six-month delay and cut planned deliveries by the end of 2009 from about 120 to 90–100. In October 2006, it announced a third delay: the first delivery would come in October 2007, followed by 13 in 2008 and 25 in 2009. Airbus expected 45 aircraft per year in 2010.
+- Airbus delivered 10 A380s in 2009, down from a revised target of 14. It delivered 18 of the expected 20 in 2010 because of engine availability problems.
+
+#fig("figure.svg", caption: [Deliveries in 2009 and 2010 fell short of Airbus’s expectations; the 2011 figure exceeded the first-time forecast.])
+
+#sec[Seats and certification]
+- The original configuration carried 853 passengers in economy: 538 on the main deck and 315 on the upper deck. In May 2007, Airbus marketed a three-class configuration for 525 passengers, trading 30 fewer seats for more range.
+
+#sec[Singapore and Emirates]
+- Singapore Airlines received the first A380 on 15 October 2007 and flew it between Singapore and Sydney on 25 October. The airline reported 20% less fuel burn per seat-mile than its 747-400 fleet.
+- Emirates flew its first A380 between Dubai and New York in August 2008. It reported 97% technical dispatch reliability; Airbus aimed for the industry standard of 98.5%.
+
+#sec[Wing fittings]
+- Qantas Flight 32 experienced an engine failure. During repairs, cracks were found in wing fittings.
+- EASA’s airworthiness directive covered 20 A380s with over 1,300 flights. Airbus overhauled the fittings in 20 aircraft: 16 were inspected within 6 weeks or 84 flights; four were inspected within 4 days or 14 flights.
+- Airbus estimated that the repairs would cost over $130 million.
+
+#sec[Economics and production]
+- Airbus launched the programme in 2000 with 50 firm orders from six launch customers. The project cost €10.7 billion at launch; Airbus estimated €11–14 billion when the first aircraft was completed. Airbus estimated in 2014 that total development costs were $25 billion.
+- In 2016, Airbus expected to deliver 12 A380s in 2018, down from 27 in 2015. It delivered 15 in 2017 and eight in 2019. Airbus expected six deliveries in 2020.
+
+#note[Source: Wikipedia, “Airbus A380.”]
+```

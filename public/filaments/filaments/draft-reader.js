@@ -1,4 +1,4 @@
-// One optional, full-length Espresso reel. The main reader owns the prediction.
+// One complete matched draft at a time. The main reader owns the prediction.
 (() => {
   const root=document.getElementById("draft-reader");
   const params=new URLSearchParams(location.search),preset=params.get("draftView");
@@ -7,13 +7,12 @@
   const $=id=>root.querySelector("#dr-"+id);
   const defaultMode=preset==="plot"?"expert":"turnover";
   const presetOpen=["plot","repeat"].includes(preset);
-  const passSwitch=document.getElementById("stage");
-  const layerRow=passSwitch.parentNode,comparison=document.querySelector("#matched .tools");
-  let view,data,loading=false;
+  const draftStage=document.getElementById("draft-stage");
+  let view,data,activeKey,revision=0;
   let model=/^[0-3]$/.test(params.get("drModel"))?+params.get("drModel"):3;
   let mode=["expert","turnover","agreement"].includes(params.get("drMode"))?params.get("drMode"):defaultMode;
   let opened=presetOpen?!params.has("drClosed"):params.has("drOpen"),jump=preset==="plot"&&!params.has("out");
-  let words,paintKey,shown,cell,transition;
+  let words,paintKey,shown,cell,transition,syncReader;
   if(+params.get("drVisit")>0&&+params.get("drVisit")<passes(model).length&&Number.isInteger(+params.get("drVisit")))
     transition=+params.get("drVisit");
 
@@ -56,9 +55,9 @@
               <button aria-label="Next draft token" id="dr-next">→</button>
             </div>
           </div>
-          <div>
-            <div class="detail-head"><h3>Visit history</h3><select id="dr-model" aria-label="Reader for history, turnover and expert picks"></select></div>
-            <p id="dr-info" role="status"></p>
+          <div id="dr-history">
+            <div class="detail-head"><h3>Visit history</h3><p id="dr-info" role="status"></p></div>
+            <div id="dr-model" class="run-controls"></div>
             <p class="dr-note">New picks since the previous visit · of 8</p>
             <div id="dr-grid" role="group" aria-label="Inspect experts by layer and visit"></div>
             <div id="dr-ids"></div>
@@ -67,14 +66,14 @@
         </div>
       </div>
     </div>`;
-    for(const [i,name] of view.models.entries())$("model").add(new Option(name,i));
+    syncReader=window.segmentSwitch($("model"),"Visit history","reader",Array.from(view.models.entries()),i=>{
+      model=i;transition=null;remember();paint();
+    });
     for(let i=0;i<128;i++)$("pin").add(new Option(`E${i}`,i));
     for(const [i,[a,b]] of view.pairs.entries())$("pair").add(new Option(`${view.models[a]} / ${view.models[b]}`,i));
     $("pin").onchange=e=>view.follow(+e.target.value);
     $("pair").onchange=e=>view.comparePair(+e.target.value);
-    $("model").value=model;
-    $("toggle").onclick=()=>{opened=!opened;remember();update();};
-    $("model").onchange=e=>{model=+e.target.value;transition=null;remember();paint();};
+    $("toggle").onclick=()=>toggle(!opened);
     $("summary").onclick=e=>{
       const button=e.target.closest("[data-transition]");
       if(!button)return;
@@ -83,7 +82,11 @@
       $("transition").querySelector("[aria-pressed=true]").focus({preventScroll:true});
     };
     for(const b of root.querySelectorAll("[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;remember();paint();};
-    $("plot").onclick=()=>choose(data.region.indexOf(2));
+    $("plot").onclick=()=>{
+      const index=data.region.indexOf(2);
+      if(index!==-1)choose(index);
+      else location.assign(window.guideTarget(view.s.doc,"plot"));
+    };
     $("prev").onclick=()=>choose(current()-1);
     $("next").onclick=()=>choose(current()+1);
     const text=$("text");
@@ -92,7 +95,9 @@
       const k={ArrowLeft:current()-1,ArrowRight:current()+1,Home:0,End:words.length-1}[e.key];
       if(k!==undefined){e.preventDefault();choose(k);}
     };
-    text.onpointerover=e=>{
+    // A section jump can put another token under a stationary pointer.
+    // Only intentional mouse movement should preview a different prediction.
+    text.onpointermove=e=>{
       if(e.pointerType==="mouse"&&e.target.dataset.token!==undefined)inspect(+e.target.dataset.token);
     };
     text.onpointerleave=()=>inspect(current());
@@ -112,17 +117,18 @@
     if(current()!==k)view.select(k+view.draft.gr[0]);
     reveal();
   }
-  function reveal(){
+  function reveal(orient=false){
     const k=current(),text=$("text"),word=words[k];
     inspect(k);
     $("prev").disabled=k===0;
     $("next").disabled=k===words.length-1;
     const y=word.offsetTop-text.scrollTop;
-    if(y<12||y+word.offsetHeight>text.clientHeight-12)text.scrollTop=word.offsetTop-text.clientHeight*.36;
+    if(orient||y<12||y+word.offsetHeight>text.clientHeight-12)
+      text.scrollTop=word.offsetTop-text.clientHeight*(orient ? .2 : .36);
   }
   function build(reel){
     const {ids,region,bytes}=reel,{row,draft}=view;
-    if(region.length!==row.generated||ids.length!==12*16*row.generated*8||!region.includes(2))
+    if(region.length!==row.generated||ids.length!==12*16*row.generated*8||bytes.length!==draft.g.at(-1)[5])
       throw Error("Mismatched draft");
     // Token boundaries are byte offsets. Keep one decoder across split characters.
     const decoder=new TextDecoder("utf-8",{fatal:true});
@@ -133,6 +139,9 @@
       return span;
     });
     $("text").replaceChildren(...words);
+    $("text").scrollTop=0;
+    const article=window.cases.find(d=>d.id===row.doc);
+    $("plot").textContent=region.includes(2)?"Jump to plot ↓":`No plot · open s${article.plot.seed} example ↗`;
     data=reel;
   }
   function slots(layer,visit,k){
@@ -154,7 +163,7 @@
         totals[r]++;
         if(slots(layer,offset+visit,k).includes(expert))hits[r]++;
       }
-      box.innerHTML=[1,2,4].map(r=>`<span>${regions[r]}${r===1?" outside plot":r===4?" text":""}
+      box.innerHTML=[1,2,4].filter(r=>totals[r]).map(r=>`<span>${regions[r]}${r===1&&totals[2]?" outside plot":r===4?" text":""}
         <b>${hits[r]} / ${totals[r]}</b> · ${(100*hits[r]/totals[r]).toFixed(1)}%</span>`).join("");
       return;
     }
@@ -183,20 +192,19 @@
       </div>`;
     box.title="Retained: the share of eight picks kept across the whole draft, ignoring rank. Shuffled: expected retention if positions were scrambled within this layer, preserving expert frequencies.";
   }
-  function placePassSwitch(){
-    // Turnover compares adjacent visits. The single aligned pass still applies
-    // to the four-reader braid; keep it beside the comparison it controls.
-    const below=presetOpen&&view&&opened&&mode==="turnover"&&data;
-    if(below&&passSwitch.parentNode!==comparison)comparison.prepend(passSwitch);
-    if(!below&&passSwitch.parentNode!==layerRow)layerRow.append(passSwitch);
+  function syncDraftStage(){
+    // The comparison's visit and region always stay together. If the draft
+    // comes first, mirror just the aligned visit for modes that use it.
+    draftStage.hidden=!(presetOpen&&view&&opened&&mode!=="turnover"&&data);
   }
   function paint(){
-    placePassSwitch();
+    syncDraftStage();
     const {s,models,offsets,pairs}=view,names=passes(model),visit=stage(model),layer=s.layer;
     const to=transition??(model>=2?2:1),[a,b]=pairs[s.pair],expert=s.pin;
     const key=[model,mode,to,layer,expert,s.stage,s.pair].join("/");
     if(key===paintKey)return;
     paintKey=key;
+    syncReader(model);
     $("pin").hidden=mode!=="expert";$("pin").value=expert;
     $("pair").hidden=mode!=="agreement";$("pair").value=s.pair;
     for(const b of root.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",b.dataset.mode===mode);
@@ -215,7 +223,7 @@
       score=k=>shared(slots(layer,offsets[a]+stage(a),k),slots(layer,offsets[b]+stage(b),k));
     }
     root.dataset.color=mode;
-    $("key").innerHTML=`<span>L${layer} · ${caption}</span>`+
+    $("key").innerHTML=`<span>Full draft · L${layer} · ${caption}</span>`+
       labels.map((label,i)=>`<span><i data-heat="${i}"></i>${label}</span>`).join("");
     $("summary").removeAttribute("title");
     summary(layer,expert,visit,to);
@@ -258,7 +266,7 @@
     const word=words[k],token=word.textContent.replaceAll("\n","↵").replaceAll(" ","·");
     word.setAttribute("aria-current","true");
     $("index").textContent=`${k+1} / ${words.length} · ${regions[data.region[k]]}`;
-    $("info").textContent=`${k+1} · “${token||view.draft.g[k][0]}” · ${word.dataset.score}`;
+    $("info").title=$("info").textContent=`${k+1} · “${token||view.draft.g[k][0]}” · ${word.dataset.score}`;
     if(mode==="turnover"){
       $("current").textContent=`“${token||view.draft.g[k][0]}” · new picks`;
       const offset=view.offsets[model],layer=view.s.layer;
@@ -282,38 +290,50 @@
     showIds(cell);
   }
   async function update(){
+    const ticket=++revision;
     root.hidden=!view;
-    placePassSwitch();
     if(!view)return;
     if(!root.childElementCount)mount();
+    const key=`draft-${view.s.doc}-${view.s.seed}`;
+    if(activeKey!==key){
+      activeKey=key;
+      data=paintKey=shown=cell=words=null;
+      $("content").hidden=true;
+      $("status").hidden=false;
+    }
+    syncDraftStage();
     $("heading").hidden=!opened;
     $("toggle").textContent=opened?"Close draft ↑":"Read the draft ↓";
     $("toggle").setAttribute("aria-expanded",opened);
     $("body").hidden=!opened;
     $("tools").hidden=!opened||!data;
-    if(!opened||loading)return;
+    if(!opened)return;
+    const opening=!data;
     if(!data){
-      loading=true;
       $("status").textContent="Opening the draft…";
       try{
-        const reel=await reels.load("draft-wp-espresso-42");
-        if(!view||!opened)return;
+        const reel=await reels.load(key);
+        if(ticket!==revision)return;
         build(reel);
       }catch{
+        if(ticket!==revision)return;
         $("status").textContent="Draft unavailable. Close and reopen to retry.";
         return;
-      }finally{loading=false;}
+      }
       $("status").hidden=true;
       $("content").hidden=false;
       $("tools").hidden=false;
     }
     paint();
-    if(jump){jump=false;choose(data.region.indexOf(2));}
-    else reveal();
+    if(jump&&data.region.includes(2)){jump=false;choose(data.region.indexOf(2));}
+    else reveal(opening&&preset==="plot");
+  }
+  function toggle(show){
+    opened=show;remember();return update();
   }
   window.draftReader=input=>{
-    const {s}=input;
-    view=reels.library==="data"&&s.doc==="wp-espresso"&&s.seed===42?input:null;
+    view=input;
     return update();
   };
+  window.draftReader.open=()=>toggle(true);
 })();

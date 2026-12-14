@@ -18,10 +18,8 @@ window.reels = (() => {
       library="counts";
       await script("counts/catalog.js");
     }else{
-      const pocket=document.documentElement.hasAttribute("data-view");
-      library=pocket?"pocket":"data";
-      try {await script(`${library}/catalog.js`);}
-      catch {library="pocket"; await script("pocket/catalog.js");}
+      library="data";
+      await script("data/catalog.js");
     }
     if(previous!==library)cache.clear();
     if(!Array.isArray(window.traceCatalog) || !window.traceCatalog.length) throw Error("No checked documents in the catalog.");
@@ -51,7 +49,8 @@ window.reels = (() => {
       const slot={resolve,reject};
       pending.set(key,slot);
       script(`${library}/${key}.js`).then(()=>{if(!slot.received)reject(Error("Invalid reel "+key));},reject);
-    }).then(data=>{
+    }).then(data=>window.compactReplay&&key.startsWith("same-")&&data.mix?
+      compactReplay.matched(key,data):data).then(data=>{
       pending.delete(key);
       while(cache.size>7){
         const prior=[...cache.keys()].find(k=>!pending.has(k));
@@ -113,15 +112,17 @@ window.reels = (() => {
     }
     return {at,summarize,count,run};
   }
-  function attention(doc,run,data,layer,token,v){
-    const {gr,passes}=doc.runs[run],n=gr[1]-gr[0],p=doc.paragraphs.length;
-    const ix=(v*2+(layer===17?1:0))*n+token-gr[0];
-    if(data.mass.length!==passes*2*n*24*6 || data.paragraph.length!==passes*2*n*p || token<gr[0]||token>=gr[1])throw Error("Mismatched attention reel");
+  function attention(doc,run,visits,layer,token,v){
+    const {gr}=doc.runs[run],n=gr[1]-gr[0],p=doc.paragraphs.length;
+    const data=visits[v],ix=token-gr[0];
+    if(data.mass.length!==n*24*6 || data.paragraph.length!==n*p || token<gr[0]||token>=gr[1])throw Error("Mismatched attention reel");
     const vector=(k,w)=>[...data[k].subarray(ix*w,ix*w+w)];
     const heads=vector("mass",144), keys=vector("top",5), weights=vector("top_mass",5);
     const mass=Array(6).fill(0);
     heads.forEach((x,i)=>mass[i%6]+=x/24);
     return {mass,heads,keys:keys.map((idx,i)=>({idx,w:weights[i]})),para:vector("paragraph",p)};
   }
-  return {open,load,articleCounts,routes,attention,mix,get library(){return library;}};
+  const matchedVisits=window.compactReplay?.aligned.length??16;
+  const matchedIndex=v=>window.compactReplay?compactReplay.aligned.indexOf(v):v;
+  return {open,load,articleCounts,routes,attention,mix,matchedVisits,matchedIndex,get library(){return library;}};
 })();

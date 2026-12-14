@@ -22,9 +22,9 @@ window.twinBraid = ctx => {
   const onlyA=left.filter(e=>!right.includes(e)),onlyB=right.filter(e=>!left.includes(e));
   const same=overlap(s.stage);
   const number=onlyA.length;
-  const union=[...new Set(runs.flatMap(rows=>rows.flatMap(r=>r.slots.map(t=>t.e))))];
+  const colorFor=C.braidColors(runs.flat().map(row=>row.slots.map(t=>t.e)));
   const pin=s.pin>=0?s.pin:single?(onlyB[0]??left.find((e,i)=>right[i]!==e)??left[0]):right[0];
-  const hue=e=>e===pin?"var(--pin)":C.palette[union.indexOf(e)%C.palette.length];
+  const hue=e=>e===pin?"var(--pin)":colorFor(e);
   const metric=single?s.thickness:"rate";
   const extent=Math.max(...runs.flatMap(rows=>rows.flatMap(r=>r.slots.map(t=>t[metric]))));
   const title=["Opening","Middle entry","Final"].map((label,i)=>{
@@ -63,15 +63,15 @@ window.twinBraid = ctx => {
       <span class="pin-key">Pinned E${pin} · not a measure of importance</span>
       ${single?`<div class="switch" role="group" aria-label="Ribbon width"><span>Width</span>${action("width","w","Mix","",metric==="w")}${action("width","power","Weighted L2","",metric==="power")}</div>`:"<span>Wider = picked more often · dots = one side only</span>"}
     </div>
-    <div class="readout">
-      <section><p class="tag">Shared ${single?"experts":"leaders"} · ${focus}</p><div id="compare-stages">${title}</div></section>
+    <div class="readout" id="readout" data-section="Compare">
+      <section><p class="tag">Shared ${single?"experts":"leaders"} · ${focus}</p><div id="compare-stages" role="group" aria-label="Shared ${single?"experts":"leaders"} by aligned visit">${title}</div></section>
       <section id="split"><h3>${message}</h3>
         <p><span>Left only</span>${labels(onlyA)}</p><p><span>Right only</span>${labels(onlyB)}</p>
       </section>
       <section class="pinned"><div><label>Pin <select id="expert" data-pick="pin">${pickList}</select></label>${single?action("pins",1,"Inspect in Pin drop →","link"):`<span class="rates">${compareRates}</span>`}</div>
       ${runs.map(trace).join("")}</section>
     </div>
-    ${s.scope==="all"?`<div class="open-fine">${action("fine",1,"Zoom in · see the individual threads ↓","link")}</div>`:""}
+    ${!outputs?`<div class="open-fine">${action("fine",1,"See this token in Fine threads →","link")}</div>`:""}
     <details class="ledger"><summary>Exact ${single?"picks, mixer coefficients and output norms":"counts and position rates"} · L${s.layer}</summary>
       <div class="ledger-grid">${runs.map((rows,i)=>`<div><h3>${names[input[i].run]}</h3>
         <table><thead><tr><th>Visit</th><th>Rank</th><th>ID</th>${single?"<th>Mix</th><th>Raw L2</th><th>× Mix</th>":"<th>Picks</th><th>Rate</th>"}</tr></thead>
@@ -132,7 +132,7 @@ window.twinBraid = ctx => {
     change({src:target,pin:-1,scope:s.scope==="all"?"all":"token"});
   }
   function activate(key,val){
-    if(key==="fine")document.getElementById("fine").scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"});
+    if(key==="fine")ctx.view(4);
     if(key==="stage")change({stage:val,from:""});
     if(key==="pin")change({pin:+val,from:""});
     if(key==="width")change({thickness:val});

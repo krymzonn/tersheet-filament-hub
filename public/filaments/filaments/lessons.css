@@ -57,16 +57,16 @@
 #lesson-nav > button:first-of-type { margin-right:auto }
 #lesson-nav.lesson-invite > button { color:var(--accent) }
 #pitch #lesson-nav.lesson-invite > button { min-height:26px;padding:4px 0 0;color:var(--cool) }
-#lesson-nav:not(.lesson-invite) a:last-child { padding-inline:13px;border-radius:3px;background:var(--path-cool);color:var(--path-bed);text-decoration:none }
+#lesson-nav:not(.lesson-invite) a:last-child { padding-inline:13px;border-radius:3px;background:var(--selected);color:var(--ink);text-decoration:none;box-shadow:var(--active-key) }
 #lesson-nav.exploring > button:first-of-type { margin-right:0 }
 #lesson-nav.exploring #lesson-resume {
   margin-right:auto;padding-inline:10px;border-radius:3px;text-decoration:none;
-  color:var(--path-bed);background:var(--path-mark);
+  color:var(--path-mark);background:var(--selected);box-shadow:var(--active-key);
 }
-#lesson-nav.exploring #lesson-resume:hover { background:var(--path-ink) }
-#lesson-nav.exploring a:last-child { background:none;color:var(--path-soft);text-decoration:underline }
+#lesson-nav.exploring #lesson-resume:hover { background:var(--key) }
+#lesson-nav.exploring a:last-child { background:none;color:var(--path-soft);text-decoration:underline;box-shadow:none }
 #lesson-nav:not(.lesson-invite) :is(button,a):hover { color:var(--path-mark) }
-#lesson-nav:not(.lesson-invite) a:last-child:hover,.path-head .path-start:hover { color:var(--c-paper);background:var(--c-ink) }
+#lesson-nav:not(.lesson-invite) a:last-child:hover,.path-head .path-start:hover { color:var(--c-gold);background:var(--key) }
 #lesson-note {
   background:linear-gradient(105deg,var(--c-plate),var(--c-paper));border-bottom:1px solid var(--path-rule);
   padding:16px max(3%,calc((100% - 1490px)/2));display:grid;grid-template-columns:minmax(235px,1fr) minmax(0,2fr);
@@ -75,6 +75,8 @@
 #lesson-note :is(h2,p) { margin:0;text-wrap:pretty }
 #lesson-note h2 { margin-top:4px;font:400 var(--f-title)/1.06 var(--serif);letter-spacing:-.02em }
 #lesson-note .path-tip { margin-top:5px;color:var(--path-mark) }
+#lesson-note .path-tip a { color:inherit;text-underline-offset:3px }
+#lesson-note .path-tip a:hover { color:var(--path-ink) }
 .path-swap { grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font:var(--f-sm)/1.4 var(--mono);color:var(--path-soft);border-top:1px solid var(--path-rule);padding-top:8px }
 .path-swap strong { color:var(--path-cool) }
 @media(max-width:1000px){

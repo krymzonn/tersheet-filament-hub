@@ -1,0 +1,44 @@
+kos
+```plot
+{"kind":"timeline","events":[{"at":"1969","label":"Busicom approaches Intel; Hoff/Mazor simplify"},{"at":"1970","label":"Faggin joins; design begins April"},{"at":"1971","label":"March: first operational 4004; July: general sales"},{"at":"1974","label":"Faggin improves as Intel 4040"}]}
+```
+[ ... ]
+
+typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [Intel 4004], subtitle: [First commercial microprocessor — 4-bit MCS-4], right: [MCS-4 | 1971])
+...
+
+[ ... ]
+
+```
+
+The 4004 is the first commercially produced microprocessor — a 4-bit CPU built on MOS silicon-gate technology that replaced multi-chip CPUs with a single chip.
+
+**Timeline**
+- 1969: Busicom requests a calculator chip family; Hoff/Mazor simplify 7 chips → 4 (CPU, ROM, RAM, I/O)
+- 1970: Faggin hired; design begins April
+- 1971: March first operational; July general sales; Nov MCS-4 ads
+- 1974: Faggin improves as Intel 4040
+
+**Key innovations**
+- MOS silicon-gate (SGT): 2× transistor density, 5× speed vs aluminum gates
+- Self-aligned gate (polysilicon), buried contact, bootstrap load — doubled density, halved cost
+- 2,300 transistors, single-chip CPU; ~80 µs per BCD digit at 1 MHz
+
+**Architecture**
+- 4-bit BCD; 12-bit address (4 KB); 16-pin DIP; multiplexed 4-line bus (3 clocks for address, 2 for read)
+- 4001 ROM (256 B), 4002 DRAM (4×20-nibble), 4003 I/O, 4004 CPU
+- 4004: ~10 µs instruction cycle; 1 MHz clock goal
+
+**Context**
+- Contemporaneous: Four-Phase AL1 (1969), MP944 (1970), TI TMS-0100 (1971)
+- 8008: unrelated; larger 16 kB address, more instructions, more flexible but costlier to implement
+- 4004 → embedded controllers; 8008 → user-programmable systems
+
+**Attribution**
+- Source: Wikipedia, Intel 4004
+
+[ ... ]
+
+```

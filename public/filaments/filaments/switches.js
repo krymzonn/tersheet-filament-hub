@@ -51,6 +51,8 @@
     };
   }
 
+  window.segmentSwitch = segment;
+
   function seedGroup(host, label, pick) {
     return segment(host, label, "seed", seeds.map(seed => [seed, String(seed)]), pick);
   }

@@ -1,0 +1,45 @@
+```kos
+! A generator converts mechanical motion into electricity by inducing current in a winding as it experiences a changing magnetic flux.
+* Faraday disk: rotating copper disk between horseshoe-magnet poles induced a small DC voltage.
+  ] Current under the magnet flowed in one direction; counterflow outside the field wasted power as heat.
+* Coil: multiple turns raised voltage; a rotating coil produces AC.
+  ] Commutator reversed winding connection every 180°, yielding pulsing DC.
+* Electromagnetic field coils replaced permanent magnets and enabled larger power output.
+  ] A small fraction of output energized the field coils; remanent magnetism started the bootstrap.
+* Alternators supplied grid AC; synchronous machines synchronized to the grid at startup.
+  ] AC transformed between voltages, allowing low-loss transmission over distance.
+* Photovoltaic and fuel-cell generators generate electricity without mechanical rotation.
+* Homopolar disk or cylinder rotates perpendicular to a uniform field.
+  + Voltage appears between center and rim (or cylinder ends).
+  + Low internal resistance permits high current; series connection raises voltage.
+plot
+{"kind":"flow","nodes":["Motion drives rotor","Field winding or magnet","Armature winding","Commutator","External circuit"],"edges":[[0,1],[0,2],[1,2],[2,3],[3,4]]}
+```
+
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(
+  title: [How generators work],
+  subtitle: [Faraday’s disk to the grid],
+  right: [
+    #sec[From motion to current]
+    - A generator converts mechanical motion into electricity. The rotor and stator form a magnetic circuit. One part produces the magnetic field; the other carries a winding in which the changing field induces current.
+    - In a dynamo, a commutator reverses the winding connection every 180° of shaft rotation, converting AC into pulsing DC. An alternator supplies AC directly.
+    - Photovoltaic and fuel-cell generators generate electricity without mechanical rotation.
+
+    #sec[From voltage to scale]
+    - Faraday’s copper disk produced a small DC voltage. Multiple turns in a coil raised the voltage.
+    - A small fraction of the output energized the field coils. Remanent magnetism started the bootstrap; core saturation set the steady output.
+    - AC transformed between voltages, allowing low-loss transmission over distance. Synchronous generators synchronized to the grid at startup.
+
+    #sec[Homopolar generators]
+    - A disk or cylinder rotates perpendicular to a uniform magnetic field. Voltage appears between the center and rim, or between the cylinder ends.
+    - Low internal resistance permits high current. Series connection raises voltage.
+    #note[Adapted from Wikipedia, “Electric generator.”]
+  ],
+)
+#sec[Faraday’s disk]
+#fig("figure.svg", caption: [The commutator is optional.])
+- A copper disk rotated between the poles of a horseshoe magnet. Current flowed in one direction under the magnet, but circulated backward outside its influence. The counterflow limited output to the pickup wires and wasted power as heat.
+- An alternator supplies AC directly.
+```

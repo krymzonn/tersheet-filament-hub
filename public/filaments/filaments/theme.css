@@ -16,6 +16,10 @@
   --hairline:color-mix(in srgb,var(--c-silver) 17%,transparent);
   --radius:4px;
 
+  /* Auxiliary thread shades built from the same sixteen inks. */
+  --braid-leaf:color-mix(in oklch,var(--c-lime) 55%,var(--c-sky));
+  --braid-indigo:color-mix(in srgb,var(--c-violet) 78%,var(--c-black));
+
   /* The three local Sheet families are declared in studio.css. A fixed
      scale avoids a different size on every card and every screen width. */
   --headline:var(--serif);

@@ -1,0 +1,40 @@
+**kos**
+```plot
+{"kind":"timeline","events":[{"at":"1996-12-04","label":"Launch (Delta II)"},{"at":"1997-07-04","label":"Landing Ares Vallis"},{"at":"Sol 2","label":"Sojourner released"},{"at":"Sol 3","label":"Barnacle Bill analysis"},{"at":"1997-12-05","label":"Science results"}]}
+```
+- Central thesis: Mars Pathfinder proved cheap, fast Mars exploration via airbag lander + Sojourner rover
+  - Discovery Program: low-cost, frequent launches ("faster, better and cheaper")
+  - Lander: $150M; rover: $25M; total: $280M (vs Viking $935M in 1974 / $3.5B in 1997)
+  - First successful Mars lander since Vikings (1976); first rover outside Earth–Moon system
+  - Technologies: airbag touchdown, automated obstacle avoidance (later reused by MER)
+  - Landing: Ares Vallis, Chryse Planitia, Oxia Palus; 19.30°N, 33.52°W
+  - Landing sequence: aeroshell → supersonic parachute → bridle → retrorockets → airbags; 4-minute EDL
+  - Lander: IMP stereo imager; ASI/MET meteorology (pressure, temp, wind)
+  - Rover: APXS, 3 CCD cameras (2 front mono, 1 rear color), laser striper hazard detection
+  - Sojourner: 6 wheels, ~83 sols, ~550 photos, 16 locations analyzed
+  - Rocks: Barnacle Bill (andesite), Yogi (basalt), Moe (wind erosion), high Si content
+  - Rock Garden: crescentic dunes
+
+**typst**
+```typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [Mars Pathfinder], subtitle: [Cheap, fast Mars exploration], right: [NASA Discovery Program], meta: "DISCOVERY | 1996–1997")
+
+#sec[Thesis]
+- Low-cost, fast Mars mission: airbag lander + Sojourner rover
+  + Total $280M vs Viking's $935M (1974) / $3.5B (1997); lander $150M, rover $25M
+  + First successful lander since Vikings (1976); first rover outside Earth–Moon system
+
+#sec[Landing & EDL]
+- Ares Vallis, Chryse Planitia; 19.30°N, 33.52°W; 4-minute entry, descent, landing
+  + Aeroshell → supersonic parachute → bridle → retrorockets → airbags (18 G impact)
+  + 87 min post-landing: petals deployed; Sol 2: Sojourner released
+
+#sec[Instruments & Findings]
+- Lander: IMP stereo imager; ASI/MET meteorology (pressure, temp, wind)
+- Rover: APXS, 3 CCDs, laser striper hazard detection
+  + Barnacle Bill: andesite (volcanic); Yogi: basaltic (flood-deposited); Moe: wind erosion
+  + 83 sols, ~550 photos, 16 locations; ~100 m travel
+
+#note[Source: Wikipedia, Mars Pathfinder]
+```

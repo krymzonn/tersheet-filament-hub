@@ -1,0 +1,3 @@
+# The replay manifest hashes the exact static files, including line endings.
+public/filaments/** -text
+public/filaments/**/*.pdf binary

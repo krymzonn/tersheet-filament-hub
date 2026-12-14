@@ -83,7 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Tersheet Filaments" },
       { name: "description", content: "Explore Inkling-2-Mini through interactive H200 replays." },
       { property: "og:title", content: "Tersheet Filaments" },
-      { property: "og:description", content: "Explore Inkling-2-Mini through interactive H200 replays." },
+      {
+        property: "og:description",
+        content: "Explore Inkling-2-Mini through interactive H200 replays.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -1,0 +1,44 @@
+kos
+```plot
+{"kind":"bar","measure":"A380 programme cost","unit":"USD billion","items":[{"label":"2000 projected","value":10.7},{"label":"2006 estimated","value":18},{"label":"2014 estimate","value":25},{"label":"2015 Airbus","value":15}]}
+```
+* A380 = largest passenger airliner; only full-length double-deck jet
+  + project announced 1990 (A3XX); A380 launched 19 Dec 2000 (€10.7B)
+  + first flight 27 Apr 2005; EASA/FAA type cert 12 Dec 2006
+  + first delivered 15 Oct 2007 (Singapore Airlines); 251st/last delivered 16 Dec 2021
+* Claim: A380 failed commercially—unprofitable, unrecouped $25B dev cost
+  + 2000 projected €9.5B; 2006 ~€18B after wiring delays; 2014 ~$25B
+  + production peaked 30/yr (2012, 2014); Emirates order cut Feb 2019 → end 2021
+  + 251 delivered; 237 in service (16 operators); 800k+ flights, 7.3M block hours
+* Design: 525 typical (3-class), 853 max certified; Trent 900 or GP7200; range ~15,000 km
+  + hub-and-spoke mismatch; point-to-point shift killed demand
+  + production delays: 98,000 wires, 40,000 connectors; CATIA v4/v5 config issues
+  + 2010 strengthened airframe, +1.5° wing twist; 2012 MTOW increase to ~575t
+  + 2012 wing fitting cracks (20→68 aircraft); ~10% doors changed ~2014
+
+typst
+#import "tersheet.typ": *
+#show: sheet.with(title: [Airbus A380], subtitle: [The unprofitable megaproject], right: [PROGRAMME | 1990–2021], meta: "AIRBUS | 1990–2021")
+
+#sec[Overview]
+- World's largest passenger airliner; only full-length double-deck jet
+- Launched 19 Dec 2000 (€10.7B); first flight 27 Apr 2005; EASA/FAA cert 12 Dec 2006
+- First delivered 15 Oct 2007 (Singapore Airlines); 251st/last delivered 16 Dec 2021 (Emirates)
+- 525 typical (3-class); 853 max certified; range ~15,000 km; 19,000 cycles
+- 237 in service, 16 operators; 800,000+ flights, 7.3M block hours; no fatalities
+
+#sec[Costs & viability]
+- 2000 projected €9.5B; 2006 ~€18B after wiring delays; 2014 ~$25B; 2015 Airbus €15B
+- Production peaked 30/yr (2012, 2014); 2019 cut to 8/yr; end 2021
+- Emirates cut order Feb 2019 (39→40 A330-900s + 30 A350-900s); 251 total delivered
+- $445M unit price < production cost; needed >$90M/unit profit to cover $25B dev cost
+
+#sec[Design & delays]
+- Trent 900 (A380-841/842) or GP7200 (A380-861); 98,000 wires, 40,000 connectors
+- Delays: CATIA v4/v5 mismatch; aluminium vs copper harnesses; org culture
+- 2010: strengthened airframe, +1.5° wing twist, MTOW increase; 2012: MTOW ~575t
+- 2012 wing fitting cracks (20→68 aircraft); ~10% doors replaced ~2014 (~€100M)
+
+#fig("figure.svg", caption: [A380 development cost estimates, 2000–2015])
+
+#note[Source: Wikipedia, Airbus A380.]

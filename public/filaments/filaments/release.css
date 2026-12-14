@@ -9,13 +9,83 @@
 .research-links + footer { margin-top:0 }
 #studio.studio-static .studio-view { margin-left:auto }
 #studio .studio-sign span { display:inline }
-.doc #doc:disabled { color:var(--ink); opacity:1; cursor:default; -webkit-text-fill-color:var(--ink) }
-.doc #doc + span { display:none }
-html[data-view] .run-controls .run-segment > button { padding-block:0 }
-html[data-view] .run-controls .run-segment > button::before { content:none }
 #explore { padding-top:18px; border-top:1px solid var(--line) }
-#explore + .openings { display:flex; gap:0 24px; flex-wrap:wrap; padding-block:10px; border-bottom:1px solid var(--line) }
-#explore + .openings a { color:var(--accent); font-size:var(--f-body) }
+.openings { display:flex; gap:0 24px; flex-wrap:wrap; padding-block:10px; border-bottom:1px solid var(--line) }
+.openings a { color:var(--accent); font-size:var(--f-body) }
+#free-picker:not(:empty) { display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px }
+#free-picker [hidden] { display:none!important }
+#guide-cards.opening .path-card .path-tag { color:var(--c-gold) }
+#free-picker .pick select { min-width:0 }
+@media(min-width:1180px){
+  #guide-cards.opening .path-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  #guide-cards.opening .path-grid .path-card { grid-column:auto }
+  #guide-cards.opening .path-card h3 { font-size:var(--f-reading) }
+  #guide-cards.opening .path-plot { margin-block:10px }
+}
+@media(max-width:620px){
+  #free-picker .pick { display:flex;width:100%;gap:4px }
+  #free-picker .pick button { flex:none }
+  #free-picker .pick select { flex:1;padding-inline:4px;font-size:var(--f-xs) }
+}
+@media(max-width:940px){
+  #studio:has(.studio-view) { flex-wrap:wrap;row-gap:5px }
+  #studio .studio-view { order:2;flex-basis:100% }
+  #studio .studio-view + .studio-ember { margin-left:auto }
+  #studio .studio-view > :is(a,button,span) { flex:1;justify-content:center;white-space:normal;text-align:center;padding-inline:3px }
+}
+@media(max-width:490px){
+  #studio .studio-view > :is(a,button,span) { font-size:var(--f-xs);min-height:42px;line-height:1.1;overflow-wrap:normal;padding-inline:1px }
+  #studio .studio-view > :nth-child(4) { flex:1.22 }
+}
+@media(max-width:350px){
+  #studio .studio-view > :is(a,button,span) { font-size:var(--f-micro) }
+}
 @media (max-width:800px) {
   #studio.studio-static:has(.studio-view) { flex-wrap:wrap }
+}
+.chooser [hidden] { display:none !important }
+.chooser { margin-bottom:0;border-bottom:none }
+#browse-by { display:flex }
+#browse-by button { font-size:var(--f-sm);padding:8px 13px }
+#question { min-width:250px }
+.chooser #pairs { margin-left:auto }
+.chooser #stats { display:block }
+.path-intro a { color:var(--path-mark);padding-right:6px;text-underline-offset:3px }
+.all-topics { display:inline-block;color:var(--soft);font:var(--f-xs)/1.2 var(--sans);margin-top:7px;text-underline-offset:3px }
+.all-topics:hover { color:var(--accent) }
+#lesson-menu .path-intro a { color:var(--path-mark) }
+#guide-cards .featured { border-top-color:var(--accent) }
+#guide-cards.across .path-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+#guide-cards.across .path-card { grid-column:auto }
+#guide-cards.across h3 { font-size:var(--f-reading) }
+#guide-cards.across .path-action { text-transform:none }
+@media(max-width:1340px){
+  .chooser #stats { display:none }
+}
+@media(max-width:1190px){
+  #guide-cards.across .path-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:1019px){
+  .chooser .pick { order:2;flex-basis:100% }
+  .chooser .pick select { flex:1 }
+}
+@media(max-width:900px){
+  #guide-cards.across .path-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:620px){
+  #guide-cards.across .path-grid { grid-template-columns:minmax(0,1fr) }
+  .chooser #document,.chooser #question { min-width:0;width:100%;padding-inline:3px;font-size:var(--f-sm) }
+  .chooser #covers,.chooser #pairs,#browse-by button { padding-inline:7px;font-size:var(--f-xs) }
+  .chooser { gap:10px 3px }
+  .chooser .pick { display:flex;gap:4px }
+  .chooser .pick button { flex:none }
+}
+@media(max-width:520px){
+  .chooser .pick { flex:1 1 51% }
+  .chooser #pairs { order:3 }
+  .chooser .pick button { padding-inline:6px }
+}
+@media(max-width:375px){
+  .chooser #document { font-size:var(--f-xs) }
+  #browse-by button,.chooser #covers { font-size:var(--f-micro);padding-inline:5px }
 }

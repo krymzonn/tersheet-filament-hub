@@ -5,14 +5,20 @@ html[data-skin|="press"] {
   --cool:var(--c-silver);
   --line:color-mix(in srgb,var(--soft) 28%,var(--black));
   --key:color-mix(in srgb,var(--c-plate) 92%,var(--soft));
-  --tint:var(--burnished);
+  --tint:var(--selected);
 
-  & body { background:var(--black) }
+  & body { background:var(--paper) }
   & #studio { --foil:var(--c-orange); border-color:var(--line); box-shadow:inset 0 2px var(--c-orange) }
-  & #studio .studio-view > :is([aria-pressed=true],[aria-current]) {
-    background:var(--ink);border-color:var(--ink);box-shadow:inset 0 -2px var(--c-orange);
+  & #studio .studio-view {
+    background:var(--black);border:1px solid var(--line);padding:3px;gap:1px;box-shadow:none;
   }
-  & #studio .studio-view :is(a,button):hover { border-color:var(--c-orange) }
+  & #studio .studio-view > :is(button,a,span) {
+    background:var(--c-paper);border-color:transparent;border-radius:3px;color:var(--soft);text-decoration:none;
+  }
+  & #studio .studio-view > :is([aria-pressed=true],[aria-current]) {
+    background:var(--selected);color:var(--ink);box-shadow:var(--indicator);
+  }
+  & #studio .studio-view :is(a,button):hover { color:var(--ink);border-color:var(--rule) }
   & .mast .tag::before, & #position { --accent:var(--c-orange) }
   & .mast h1 span { color:var(--c-orange); text-shadow:none }
   & :is(.mast .tag,.pick label,.path-head a,.openings a,.covers-tier) { color:var(--soft) }
@@ -39,28 +45,16 @@ html[data-skin|="press"] {
   & #examples .card img { box-shadow:none }
   & #examples .card:hover img { outline-color:var(--c-orange) }
   & #examples :is(.card:hover h2,.tool nav a:hover) { color:var(--accent) }
-  & :is(a#pairs,.path-head a.path-start) { color:var(--black); background:var(--ink) }
-  & :is(a#pairs,.path-head a.path-start):hover { background:var(--accent) }
-  & #layout [aria-pressed=true] { background:var(--soft); border-color:var(--soft) }
+  & :is(a#pairs,.path-head a.path-start) { color:var(--ink); background:var(--selected);box-shadow:var(--active-key) }
+  & :is(a#pairs,.path-head a.path-start):hover { background:var(--key);color:var(--c-gold) }
+  & #layout [aria-pressed=true] { background:var(--selected); border-color:var(--steel-edge);color:var(--ink) }
   & #layout button:hover { border-color:var(--ink) }
   & .pick :is(button,select) { background:var(--plate); border-color:var(--rule) }
   & .pick :is(button,select):hover { border-color:var(--soft); background:var(--key) }
 
   /* Flat key faces; the existing notch carries the selection mark. */
-  & main :is(.panel,.switchboard,#fine-frame,.carpet,.run-segment,.typecase > section,#cloth,.ruler) {
+  & main :is(.panel,.switchboard,#fine-frame,.carpet,.typecase > section,#cloth,.ruler) {
     background:var(--c-paper); border-color:var(--line); box-shadow:none;
-  }
-  & .run-controls .run-segment > button {
-    background:var(--plate); box-shadow:none; text-shadow:none;
-  }
-  & .run-controls .run-segment > button:enabled:hover { background:var(--key) }
-  & .run-controls .run-segment > button[aria-pressed=true] {
-    background:var(--soft); color:var(--black);
-  }
-  & .run-controls .run-segment > button[aria-pressed=true]:hover { background:var(--ink) }
-  & .run-controls .run-segment > button::before { box-shadow:none }
-  & .run-controls .run-segment > button[aria-pressed=true]::before {
-    background:var(--c-orange); box-shadow:none;
   }
   & .filament-dial { --copper:var(--c-orange) !important; background:var(--plate); box-shadow:none }
   & .filament-dial select:is(#layer,#expert,#matched-layer) { text-shadow:none; box-shadow:none }
@@ -81,33 +75,35 @@ html[data-skin|="press"] {
   & .covers button[aria-current]::after { background:var(--c-orange); color:var(--black) }
 }
 
-/* Press+ keeps the paper, plots and type flat. Raise the keys you operate,
-   leaving long scale rows (layers, expert IDs, tokens) quiet. */
+/* A continuous rail groups mutually exclusive choices. Only the selected
+   segment carries the registration line; navigation keys have shallow relief. */
 html[data-skin="press-plus"] {
-  & .run-controls .run-segment, & .filament-dial {
-    background:var(--c-paper);
-    box-shadow:inset 0 1px 3px var(--black),0 1px var(--steel-light);
+  & :is(.switch,#visits,#partition,#orientation,#compare-stages,#browse-by) {
+    gap:1px;padding:3px;border:1px solid var(--line);border-radius:5px;background:var(--black);
   }
-  & .run-controls .run-segment > button:enabled, & #layer-controls > button,
+  & :is(.switch,#visits,#partition,#orientation,#compare-stages,#browse-by) > button,
+  & .papers #compact {
+    background:var(--c-paper);color:var(--soft);border:1px solid transparent;
+    border-radius:3px;box-shadow:none;text-shadow:none;
+    &:enabled:hover { background:var(--plate);color:var(--ink);border-color:var(--rule) }
+    &[aria-pressed=true] { color:var(--ink);background:var(--selected);box-shadow:var(--indicator) }
+  }
+  & #layer-controls > button,
   & #ribbon > button, & .dr-nav button, & #pagination button,
-  & #visits button, & .switch button, & #partition button,
-  & .pick button, & #layout button, & .papers :is(#swap,#picker,#compact,#orientation button) {
+  & .pick button, & #layout button, & .papers :is(#swap,#picker) {
     color:var(--ink); background:var(--steel-key); border-color:var(--steel-rim);
-    box-shadow:var(--steel-lip); text-shadow:0 1px var(--black);
-    &:enabled:hover { border-color:var(--soft); box-shadow:inset 0 0 0 1px var(--soft),var(--steel-lip) }
-    &:enabled:active, &[aria-pressed=true] {
-      color:var(--c-gold); background:var(--steel-bed); border-color:var(--steel-edge);
-      box-shadow:inset 0 1px 3px var(--black),inset 0 -2px var(--c-orange);
-    }
+    box-shadow:var(--steel-lip);
+    &:enabled:hover { border-color:var(--soft);color:var(--ink) }
+    &:enabled:active { color:var(--c-gold); background:var(--c-paper);border-color:var(--steel-edge) }
   }
   & #layer-controls #layers [aria-pressed=true] {
-    background:var(--burnished); color:var(--c-gold); border-color:var(--steel-edge);
-    box-shadow:inset 0 -2px var(--c-orange);
+    background:var(--selected); color:var(--c-gold); border-color:var(--steel-edge);
+    box-shadow:var(--indicator);
   }
   & .filament-dial button:is(.fd-back,.fd-next) {
     background:var(--grain),var(--steel-key); color:var(--ink); box-shadow:var(--steel-lip);
     &:hover { color:var(--c-gold) }
-    &:active { background:var(--steel-bed) }
+    &:active { background:var(--selected) }
   }
   & .filament-dial.fd-tape button::before {
     background:var(--grain),linear-gradient(90deg,var(--black),var(--soft) 40%,var(--rule) 70%,var(--black));

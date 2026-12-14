@@ -1,0 +1,46 @@
+/* Fit the section index in the existing right margin, clear of the charts. */
+#section-rail:not([hidden]) {
+  --step:clamp(78px,10vh,106px);--gap:4px;
+  position:fixed;top:54%;right:max(.35%,calc(50% - 790px));transform:translateY(-50%);
+  z-index:12;display:flex;flex-direction:column;gap:var(--gap);width:clamp(24px,2.2vw,34px);
+}
+#section-rail button {
+  writing-mode:vertical-rl;position:relative;cursor:pointer;touch-action:manipulation;
+  height:var(--step);padding:0 4px 0 0;border:0;background:none;
+  font:var(--f-xs)/1 var(--sans);color:var(--hint);white-space:nowrap;
+}
+#section-rail button::after {
+  content:"";position:absolute;inset:0 0 0 auto;width:1px;background:var(--rule);
+}
+#section-rail button:is(:hover,:focus-visible,[aria-current]) { color:var(--ink) }
+#section-rail button:not([aria-current]):hover::after { background:var(--soft) }
+#section-rail button:focus-visible { outline:1px solid var(--soft) }
+#section-rail::after {
+  content:"";position:absolute;right:0;top:0;width:3px;height:var(--step);pointer-events:none;
+  background:var(--accent);transform:translateY(calc(var(--stop,0) * (100% + var(--gap))));
+}
+@media(prefers-reduced-motion:no-preference){
+  #section-rail::after { transition:transform .18s ease-out }
+  #section-rail button { transition:color .14s }
+}
+#detail,#draft-reader { scroll-margin-top:calc(var(--guide-height,0px) + 8px) }
+@media(min-width:1700px) {
+  #section-rail:not([hidden]) { --step:clamp(44px,6vh,72px);width:84px;right:calc(50% - 840px) }
+  #section-rail button { writing-mode:horizontal-tb;text-align:right;padding-right:11px }
+}
+@media(max-width:920px),(max-height:590px) {
+  #section-rail:not([hidden]) {
+    position:sticky;top:var(--guide-height);transform:none;flex-direction:row;width:100%;
+    padding:0 3%;background:var(--paper);
+  }
+  #section-rail button {
+    writing-mode:horizontal-tb;text-align:center;flex:auto;height:34px;padding:0 2px;
+  }
+  #section-rail button::after { inset:auto 0 0;width:auto;height:1px }
+  #section-rail::after { display:none }
+  #section-rail [aria-current]::after { height:2px;background:var(--accent) }
+  #detail,#draft-reader { scroll-margin-top:calc(var(--guide-height,0px) + 42px) }
+}
+@media(max-width:390px) {
+  #section-rail button { font-size:var(--f-micro) }
+}

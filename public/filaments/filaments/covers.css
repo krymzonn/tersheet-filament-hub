@@ -1,0 +1,141 @@
+html:has(dialog.covers[open]) { overflow: hidden }
+dialog.covers {
+  --cover-foil: var(--c-gold);
+  --cover-rule: var(--c-rule);
+  color-scheme: dark;
+  position: fixed;
+  inset: auto;
+  width: min(1120px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--c-silver);
+  border-radius: 9px;
+  background: var(--c-plate);
+  color: var(--c-ink);
+  box-shadow: inset 0 1px var(--hairline), 0 16px 64px color-mix(in srgb,var(--c-black) 67%,transparent);
+  font: var(--f-sm)/1.25 var(--sans);
+  overscroll-behavior: contain;
+}
+.covers::backdrop { background: var(--veil) }
+.covers[open] { display: flex; flex-direction: column }
+.covers-head {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--cover-rule);
+}
+.covers h2 { margin: 0; font: var(--f-title)/1.1 var(--serif); letter-spacing: -.025em }
+.covers h2::before {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 12px;
+  margin: 0 12px 2px 0;
+  background: repeating-linear-gradient(115deg, transparent 0 3px, var(--cover-foil) 3px 5px);
+}
+.covers p { margin: 3px 0 0; color: var(--c-silver); font: var(--f-sm)/1.3 var(--sans); overflow-wrap: anywhere }
+.covers button {
+  cursor: pointer;
+  color: inherit;
+  background: var(--c-key);
+  box-shadow: inset 0 1px color-mix(in srgb,var(--c-ink) 5%,transparent);
+  border: 1px solid var(--cover-rule);
+  border-radius: 5px;
+  padding: 0;
+}
+.covers-head button { grid-area: 1 / 2 / 3; width: 44px; height: 44px; font: var(--f-reading)/1 var(--sans) }
+.covers-sheet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: 9px;
+  padding: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 10px;
+  /* Ember XXX steel tape bed (ember_studies/tapes.css). */
+  background: linear-gradient(var(--c-plate), var(--c-plate) 65%, var(--c-paper));
+}
+.covers .covers-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font: var(--f-sm)/1.2 var(--sans);
+}
+.covers-paper {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  aspect-ratio: 1 / 1.414;
+  width: 100%;
+  color: var(--c-silver);
+  text-align: center;
+  background: var(--c-paper);
+}
+.covers-paper:empty { border: 1px dashed var(--c-silver) }
+.covers-paper img { display: block; width: 100%; height: 100%; object-fit: contain; box-shadow: 0 3px 8px color-mix(in srgb,var(--c-black) 47%,transparent) }
+.covers-caption { display: grid; gap: 3px }
+.covers-caption strong { font: var(--f-reading)/1.04 var(--serif); letter-spacing: -.02em; margin-bottom: 5px }
+.covers-model { color: var(--c-silver) }
+.covers-tier { color: var(--c-teal); font: var(--f-xs)/1.15 var(--mono) }
+.covers-note { color: var(--c-silver); font-size: var(--f-xs) }
+.covers-note:empty { display: none }
+.covers button:hover { background: var(--tint); border-color: var(--c-silver) }
+.covers button[aria-current] {
+  border-color: var(--cover-foil);
+  box-shadow: inset 0 0 0 1px var(--cover-foil), inset 0 0 15px color-mix(in srgb,var(--c-gold) 13%,transparent), 0 0 9px color-mix(in srgb,var(--c-gold) 17%,transparent);
+}
+.covers button[aria-current] strong { color: var(--c-gold) }
+.covers button[aria-current]::after {
+  content: "✓" / "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 4px 0 5px;
+  background: linear-gradient(135deg, color-mix(in srgb,var(--c-gold) 55%,var(--c-ink)), var(--cover-foil) 65%, var(--c-orange));
+  color: var(--c-paper);
+  font: bold var(--f-sm)/24px var(--sans);
+  width: 24px;
+  text-align: center;
+}
+.covers button:focus-visible { outline: 2px solid var(--c-teal); outline-offset: 2px }
+@media (max-width: 940px) {
+  .covers .covers-card { grid-template-columns: minmax(0, 1fr); align-content: start; text-align: center }
+  .covers-paper { width: min(105px, 85%); justify-self: center }
+}
+@media (max-width: 700px) {
+  .covers-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 9px }
+  .covers-head { padding: 10px 12px }
+  .covers h2 { font-size: var(--f-title) }
+  .covers h2::before { display: none }
+  .covers p { grid-column: 1 / -1; font-size: var(--f-xs) }
+  .covers-head button { grid-row: 1 }
+  .covers-caption strong { font-size: var(--f-body) }
+}
+@media (max-width: 700px) and (max-height: 500px) {
+  .covers-paper { width: min(85%, 14dvh) }
+}
+
+/* Give the article picker room before the settings can squeeze its title. */
+@media (780px < width <= 980px) {
+  .pair-tools { flex-wrap: wrap; row-gap: 7px }
+  .papers #picker { flex: 1 }
+  .pair-settings { width: 100% }
+}
+@media (max-width: 460px) {
+  .papers #picker { gap: 8px; padding-inline: 8px }
+  #picker #title { white-space: normal; overflow-wrap: anywhere; text-align: left }
+  .pair-settings :is(button, select) { padding-inline: 4px }
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-skin="press-plus">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paper pairs · Filaments · Tersheet</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="../studio.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="filaments.css">
+  <link rel="stylesheet" href="pairs.css">
+  <link rel="stylesheet" href="covers.css">
+  <link rel="stylesheet" href="columns.css">
+  <link rel="stylesheet" href="switches.css">
+  <link rel="stylesheet" href="dials.css">
+  <link rel="stylesheet" href="match-detail.css">
+  <link rel="stylesheet" href="proof-line.css">
+  <link rel="stylesheet" href="ember.css">
+  <link rel="stylesheet" href="ember-press.css">
+  <link rel="stylesheet" href="release.css">
+  <script src="compact.js"></script>
+</head>
+<body>
+  <header id="studio" data-title="Filaments / Paper pairs" data-ember="routing"></header>
+  <script src="../studio.js"></script>
+  <main class="papers">
+    <header class="pair-intro">
+      <h1>Paper pairs</h1>
+      <p>The braids below the pages show how often each expert was picked while reading the article.</p>
+      <a id="guide">Guide cards ↗</a>
+    </header>
+    <div class="pair-tools">
+      <button id="picker" aria-haspopup="dialog" title="Choose an article">
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/>
+        </svg>
+        <span class="sr">Choose article: </span><span id="title">Choose an article</span>
+      </button>
+      <span id="count"></span>
+      <div class="pair-settings">
+        <label><span class="layer-axis">Source</span> Layer <select id="layer"></select></label>
+        <div id="orientation" role="group" aria-label="Braid direction">
+          <button data-direction="vertical" aria-pressed="false">Down</button>
+          <button data-direction="horizontal" aria-pressed="true">Across</button>
+        </div>
+        <button id="compact" aria-pressed="true" title="Fit more of the comparison on screen">Compact</button>
+        <button id="swap" aria-label="Swap models and seeds" title="Swap models and seeds">
+          <svg aria-hidden="true" width="19" height="18" viewBox="0 0 19 18" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M1 5h16l-4-4M18 13H2l4 4"/>
+          </svg>
+          <span>Swap</span>
+        </button>
+      </div>
+    </div>
+    <p id="status" role="status">Loading pages and braids…</p>
+    <section id="pair" aria-label="Pages and expert pick rates">
+      <article aria-label="First run">
+        <aside class="pair-info">
+          <div class="model-profile" id="model0"></div>
+          <div class="pair-caption">
+            <span id="kind0"></span>
+            <button id="recover0" class="link" hidden></button>
+            <label class="pair-expand" for="preview0">Enlarge</label>
+            <a id="pdf0" target="_blank" rel="noopener">PDF ↗</a>
+          </div>
+        </aside>
+        <div class="pair-frame">
+          <button class="pair-preview" id="preview0" aria-label="Enlarge first output" aria-haspopup="dialog">
+            <img id="page0" alt="First run’s page">
+          </button>
+          <span class="source-fallback" id="fallback0" aria-hidden="true" hidden></span>
+        </div>
+        <div class="pair-run">
+          <div id="run0"></div>
+          <span id="grade0"></span>
+        </div>
+        <h2 id="visits0"></h2>
+        <div id="chart0" class="pair-chart"></div>
+      </article>
+      <article aria-label="Second run">
+        <aside class="pair-info">
+          <div class="model-profile" id="model1"></div>
+          <div class="pair-caption">
+            <span id="kind1"></span>
+            <button id="recover1" class="link" hidden></button>
+            <label class="pair-expand" for="preview1">Enlarge</label>
+            <a id="pdf1" target="_blank" rel="noopener">PDF ↗</a>
+          </div>
+        </aside>
+        <div class="pair-frame">
+          <button class="pair-preview" id="preview1" aria-label="Enlarge second output" aria-haspopup="dialog">
+            <img id="page1" alt="Second run’s page">
+          </button>
+          <span class="source-fallback" id="fallback1" aria-hidden="true" hidden></span>
+        </div>
+        <div class="pair-run">
+          <div id="run1"></div>
+          <span id="grade1"></span>
+        </div>
+        <h2 id="visits1"></h2>
+        <div id="chart1" class="pair-chart"></div>
+      </article>
+    </section>
+    <section class="pair-notes" aria-label="Expert comparison">
+      <label>Pinned expert <select id="expert"></select></label>
+      <p id="rates" role="status"></p>
+      <p class="key-note">Each pass ranks the eight most frequently selected experts. A ribbon joins the same ID on consecutive visits. The bright thread is your pin, initially the final leader on the right. Pick any ID to move it. Both runs end at P2.</p>
+      <p id="pair-note"></p>
+      <p id="method"></p>
+    </section>
+    <section id="matched" aria-labelledby="match-heading">
+      <div class="match-top">
+        <div>
+          <p class="tag">One saved draft · <span id="match-layer-caption">Layer 17</span> · Final pass</p>
+          <h2 id="match-heading">Same words, same experts?</h2>
+        </div>
+        <div class="matched-seed">Ters-5passD2 draft <div id="drafts"></div></div>
+      </div>
+      <div class="match-result" aria-live="polite">
+        <div class="match-description"><h3 id="match-models"></h3><p id="match-text"></p></div>
+        <div><strong id="leaders"></strong><p>Experts in both models’ lists of the eight most frequent picks</p></div>
+        <div><strong id="agreement"></strong><p id="match-total"></p></div>
+      </div>
+      <div id="match-detail"></div>
+      <div class="match-bottom">
+        <p>Starting comparison: the reader sharing the most leaders with Ters-5passD2 at L17 on the final pass. Ties favor fewer exact matches.</p>
+      </div>
+    </section>
+    <nav class="other-pairs" aria-label="More comparisons">
+      <span class="tag">Try another pair</span>
+      <a href="?doc=wp-antikythera-mechanism&amp;compact=1">Antikythera · three vs five passes</a>
+      <a href="?doc=wp-papermaking&amp;left=v5dpo2_s17&amp;right=v5dpo2_s73">Papermaking · five pages vs one</a>
+      <a href="?doc=wp-halley-s-comet&amp;draft=73#matched">Halley’s Comet · identical leaders</a>
+    </nav>
+    <nav class="research-links" aria-label="Tersheet research and data">
+      <a href="https://krymzonn-tersheet.static.hf.space/" target="_blank" rel="noopener">Full writeup ↗</a>
+      <a href="https://huggingface.co/krymzonn/inkling2-tersheet-cohort3" target="_blank" rel="noopener">Model card ↗</a>
+      <a href="https://huggingface.co/datasets/krymzonn/inkling2-tersheet-cohort3-data" target="_blank" rel="noopener">Dataset ↗</a>
+      <a href="https://huggingface.co/krymzonn/inkling2-tersheet-cohort3/raw/main/router_design.json" target="_blank" rel="noopener">Router design · JSON ↗</a>
+    </nav>
+    <footer>
+      <a href="pairs.html?doc=wp-bicycle">Bicycle · 3 vs 5 passes</a>
+      <a href="pairs.html?doc=wp-spinning-jenny">Spinning jenny · 3 vs 5 passes</a>
+      <a id="twin" href="index.html">Twin braid →</a>
+      <a id="source" target="_blank" rel="noopener">Source article on Wikipedia ↗</a>
+    </footer>
+  </main>
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <header>
+      <h2 id="zoom-title"></h2>
+      <div id="pagination" hidden>
+        <button id="page-prev" aria-label="Previous page">←</button>
+        <span id="page-count" aria-live="polite"></span>
+        <button id="page-next" aria-label="Next page">→</button>
+      </div>
+      <a id="zoom-pdf" target="_blank" rel="noopener">PDF ↗</a>
+      <button id="close">Close</button>
+    </header>
+    <p id="zoom-note" hidden></p>
+    <img id="zoom-page" alt="Enlarged page">
+    <pre id="zoom-source" hidden></pre>
+  </dialog>
+  <script src="reels.js"></script>
+  <script src="charts.js"></script>
+  <script src="proofs/catalog.js"></script>
+  <script src="ratings.js"></script>
+  <script src="readings.js"></script>
+  <script src="models.js"></script>
+  <script src="switches.js"></script>
+  <script src="dials.js"></script>
+  <script src="covers.js"></script>
+  <script src="columns.js"></script>
+  <script src="match-detail.js"></script>
+  <script src="proof-text.js"></script>
+  <script src="proof-service.js"></script>
+  <script src="proof-line.js"></script>
+  <script src="pairs.js"></script>
+</body>
+</html>
