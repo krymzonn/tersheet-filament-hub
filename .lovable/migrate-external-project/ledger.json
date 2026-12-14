@@ -1,0 +1,30 @@
+[
+  {
+    "capability": "static code",
+    "source": "pocket.zip",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "local assets",
+    "source": "pocket.zip",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "H200 replay",
+    "source": "pocket.zip",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "verification",
+    "source": "pocket.zip",
+    "outcome": "preserve",
+    "status": "verified",
+    "next_action": null
+  }
+]

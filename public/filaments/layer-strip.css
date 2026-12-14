@@ -1,0 +1,24 @@
+#layer-controls { max-width:100%; align-items:stretch }
+#layer-controls button { min-height:36px; padding:4px 0; touch-action:manipulation }
+#layer-controls > button {
+  min-width:36px; color:var(--cool); background:var(--key); font:var(--f-body)/1 var(--sans);
+}
+#layer-controls #layers {
+  display:grid; grid-template-columns:repeat(12,36px); margin-left:5px; min-width:0;
+}
+#layer-controls #layers button { min-width:0; font-size:var(--f-sm) }
+#layer-controls #layers button[aria-pressed=false] {
+  color:var(--ink); background:var(--plate); border-color:var(--rule);
+}
+#layer-controls #layers button[aria-pressed=true]::before { content:none }
+#layer-controls #layers button:enabled:hover,#layer-controls > button:enabled:hover { border-color:var(--cool) }
+#layer-controls.layer-pair #layers { grid-template-columns:repeat(2,48px); width:auto; flex:none }
+@media(max-width:900px) {
+  #layer-controls #layers { grid-template-columns:repeat(6,minmax(0,1fr)); width:248px }
+}
+@media(max-width:720px) {
+  #layer-controls:not(.layer-pair) { width:100% }
+  #layer-controls #layers { width:auto; flex:1 }
+  #layer-controls #layers button { font-size:var(--f-xs) }
+  #layer-controls > button { min-width:clamp(36px,11vw,48px) }
+}

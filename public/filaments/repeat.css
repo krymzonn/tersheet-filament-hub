@@ -1,0 +1,33 @@
+#repeat details { padding:0 }
+#repeat summary { padding:13px 0; font:var(--f-reading)/1.15 var(--serif) }
+#repeat summary::marker { font-size:var(--f-xs) }
+#repeat summary:hover { color:var(--ink) }
+#repeat details:not([open]) { margin-bottom:-10px }
+#repeat [role=status] { color:var(--soft); font-size:var(--f-sm) }
+#repeat table { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; margin-bottom:10px }
+#repeat caption { text-align:left; margin-bottom:8px; text-transform:none }
+#repeat :is(th,td) { padding:8px clamp(6px,1.3vw,20px); font-weight:400 }
+#repeat thead th:first-child { width:116px }
+#repeat thead th:nth-child(2) { width:50% }
+#repeat thead small { color:var(--cool); margin-left:8px; font-family:var(--mono) }
+#repeat thead th:last-child small { color:var(--ink) }
+#repeat tbody tr { border-top:1px solid var(--rule) }
+#repeat tbody tr:has(th small) { background:var(--plate); box-shadow:inset 3px 0 var(--accent) }
+#repeat tbody :is(th,td) { color:var(--ink); font:var(--f-sm)/1.2 var(--mono) }
+#repeat small { font:var(--f-sm)/1.2 var(--sans); color:var(--soft) }
+#repeat tbody th small { display:block; color:var(--accent) }
+#repeat td div { display:flex; align-items:center; gap:12px; white-space:nowrap }
+#repeat td:nth-child(2) div { color:var(--cool); display:grid; grid-template-columns:7ch 12ch 1fr }
+#repeat i { flex:1; height:9px; background:linear-gradient(to right,currentColor var(--fill),var(--key) var(--fill)) }
+#repeat td:last-child i { mask:linear-gradient(to right,var(--c-black) calc(100% - 2px),transparent 0) 0 0 / 12.5% 100% }
+@media(max-width:820px) {
+  #repeat thead th:first-child { width:70px }
+  #repeat thead th:nth-child(2) { width:40% }
+  #repeat :is(th,td) { padding:8px 6px }
+  #repeat tbody :is(th,td) { font-size:var(--f-sm) }
+  #repeat td div,#repeat td:nth-child(2) div { display:block }
+  #repeat i { display:block; height:7px; margin-top:5px }
+  #repeat small { display:block; font-size:var(--f-xs) }
+  #repeat thead small { margin-left:0 }
+  #repeat thead { font-size:var(--f-sm) }
+}

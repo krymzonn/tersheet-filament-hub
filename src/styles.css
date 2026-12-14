@@ -154,3 +154,17 @@
     color: var(--color-foreground);
   }
 }
+
+@font-face {
+  font-family: SheetGothic;
+  src: url('/filaments/fonts/SheetGothic-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+.desk {
+  --desk: #0b0908;
+  --copper: #fc6426;
+  background: var(--desk);
+  color: var(--copper);
+  font-family: SheetGothic, sans-serif;
+}

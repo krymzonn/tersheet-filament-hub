@@ -1,23 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Tersheet Filaments · H200 Replay";
+const description = "Follow a word through Inkling-2-Mini and compare three and five passes across an article.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="desk flex h-dvh flex-col overflow-hidden">
+      <header className="flex h-9 shrink-0 items-center justify-between px-4 sm:px-6">
+        <span className="flex items-center gap-2 font-mono text-[11px] tracking-widest uppercase">
+          <span className="size-1.5 rounded-full bg-current" /> H200 replay
+        </span>
+        <a className="flex h-full items-center gap-1 text-sm hover:underline" href="https://krymzonn-tersheet.static.hf.space/" target="_blank" rel="noopener noreferrer">
+          Research writeup <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+      </header>
+      <iframe title="Tersheet Filaments" className="min-h-0 w-full flex-1 border-0" src="/filaments/index.html?skin=press-plus" />
+    </main>
   );
 }
